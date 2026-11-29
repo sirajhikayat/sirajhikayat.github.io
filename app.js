@@ -284,10 +284,10 @@ pages.tasbih = function () {
   draw();
 };
 
-pages.about = function () { app.innerHTML = `<div class="card"><h2>سراج</h2><p>تطبيق إسلامي للعائلة والأطفال: القرآن الكريم، مواقيت الصلاة، القبلة، وحكايات الأنبياء.</p><p>${CREDIT}</p><p><a href="${CHANNEL}" target="_blank" rel="noopener">قناة اليوتيوب</a> · <a href="${SITE}" target="_blank" rel="noopener">الموقع</a></p></div>`; };
+pages.about = function () { app.innerHTML = `<div class="card"><img src="logo.png" alt="" style="width:96px;border-radius:24px;display:block;margin:0 auto 8px"><h2 style="text-align:center">مشكاة سراج</h2><p>تطبيق إسلامي للعائلة والأطفال: القرآن الكريم، مواقيت الصلاة، القبلة، وحكايات الأنبياء. بدون ذكاء اصطناعي، وبدون تجسيد للأنبياء أو الأشخاص.</p><p>${CREDIT}</p><p><a href="${CHANNEL}" target="_blank" rel="noopener">قناة اليوتيوب</a> · <a href="${SITE}" target="_blank" rel="noopener">الموقع</a></p></div>`; };
 
 /* ---------- router ---------- */
-const TITLES = { story: 'القصة', tasbih: 'المسبحة', home: 'سراج', quran: 'القرآن الكريم', prayer: 'مواقيت الصلاة', qibla: 'اتجاه القبلة', stories: 'حكايات الأنبياء', about: 'عن التطبيق' };
+const TITLES = { story: 'القصة', tasbih: 'المسبحة', home: 'مشكاة سراج', quran: 'القرآن الكريم', prayer: 'مواقيت الصلاة', qibla: 'اتجاه القبلة', stories: 'حكايات الأنبياء', about: 'عن التطبيق' };
 function route() {
   if (stopCompass) { stopCompass(); stopCompass = null; }
   const h = (location.hash || '#/home').replace(/^#\/?/, '').split('/'), k = pages[h[0]] ? h[0] : 'home';

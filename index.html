@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0f5e4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="سراج">
+<meta name="apple-mobile-web-app-title" content="مشكاة سراج">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>سراج - تطبيق إسلامي للأطفال والعائلة</title>
+<title>مشكاة سراج - القرآن والصلاة والقبلة وحكايات الأنبياء</title>
 <style>
 @font-face{font-family:"AmiriQ";src:url(AmiriQuran.ttf);font-display:swap}
 :root{--g:#0f5e4d;--g2:#168a6f;--gd:#093d33;--gold:#e9b44c;--gold2:#fff0c9;--cream:#fffaf0;--ink:#16322c;--mut:#5d7a72;--card:#fff;--ln:#e6efe9;--r:22px}
@@ -20,6 +20,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom));min-height:100vh}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 a{color:var(--g2)}
 .top{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 14px #0003}
+.top .lg{width:34px;height:34px;border-radius:10px;box-shadow:0 2px 6px #0004}
 .top h1{font-size:20px;margin:0;flex:1}
 .top .back{width:36px;height:36px;border-radius:50%;background:#ffffff22;color:#fff;font-size:20px;display:none}
 .top .back.on{display:block}
@@ -117,7 +118,7 @@ input[type=search],input[type=text],select{width:100%;padding:12px 14px;border-r
 </style>
 </head>
 <body>
-<header class="top"><button class="back" id="back" aria-label="رجوع">›</button><h1 id="ttl">سراج</h1><span id="hij" style="font-size:12px;opacity:.9"></span></header>
+<header class="top"><button class="back" id="back" aria-label="رجوع">›</button><img src="icon-192.png" alt="" class="lg"><h1 id="ttl">مشكاة سراج</h1><span id="hij" style="font-size:12px;opacity:.9"></span></header>
 <main id="app"></main>
 <nav class="nav" id="nav">
  <a href="#/home" data-k="home"><i>🏠</i>الرئيسية</a>
