@@ -123,8 +123,9 @@ var isTouch=('ontouchstart' in window)||(navigator.maxTouchPoints>0);
 
 /* ---------- الحفظ ---------- */
 var SAVE_KEY='chilldrift_v1';
-var S={coins:0,cars:['nemol'],tracks:['dunes'],car:'nemol',color:0,best:{},music:true,sfx:true,auto:isTouch,hq:true,q:(isTouch?1:2)};
+var S={coins:0,cars:['nemol'],tracks:['dunes'],car:'nemol',color:0,best:{},music:true,sfx:true,auto:false,hq:true,q:(isTouch?1:2)};
 try{var o=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');for(var k in o)S[k]=o[k]}catch(e){}
+if(!S.autoFix){S.auto=false;S.autoFix=1}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- البيانات ---------- */
@@ -600,15 +601,23 @@ window.addEventListener('keydown',function(e){
   if(e.code==='Enter'&&state==='menu'&&ui==='menu')startRace();
 });
 window.addEventListener('keyup',function(e){keys[e.code]=false});
-window.addEventListener('blur',function(){keys={};if(state==='race')pauseRace()});
+window.addEventListener('blur',function(){keys={};clearTouch();if(state==='race')pauseRace()});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='race')pauseRace()});
+var tPtr={};/* pointerId -> مفتاح الزر */
+function clearTouch(){touch.L=touch.R=touch.G=touch.B=touch.D=0;tPtr={};Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),function(b){b.classList.remove('on')})}
+function syncTouch(){var f={L:0,R:0,G:0,B:0,D:0};for(var id in tPtr)f[tPtr[id]]=1;['L','R','G','B','D'].forEach(function(k){touch[k]=f[k];var bb=document.querySelector('[data-k="'+k+'"]');if(bb)bb.classList.toggle('on',!!f[k])})}
 Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),function(b){
   var k=b.getAttribute('data-k');
-  var on=function(e){touch[k]=1;b.classList.add('on');initAudio();e.preventDefault()},off=function(e){touch[k]=0;b.classList.remove('on');e.preventDefault()};
-  b.addEventListener('pointerdown',function(e){try{b.setPointerCapture(e.pointerId)}catch(x){}on(e)});
-  b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);
+  b.addEventListener('pointerdown',function(e){tPtr[e.pointerId]=k;syncTouch();initAudio();e.preventDefault()});
   b.addEventListener('contextmenu',function(e){e.preventDefault()});
 });
+/* أي رفع إصبع في أي مكان يشيل الضغطة (حتى لو الإصبع خرج برّه الزر أو اتلغى اللمس) */
+function endPtr(e){if(tPtr[e.pointerId]!==undefined){delete tPtr[e.pointerId];syncTouch()}}
+window.addEventListener('pointerup',endPtr,true);window.addEventListener('pointercancel',endPtr,true);
+window.addEventListener('touchend',function(e){if(!e.touches||e.touches.length===0)clearTouch()},true);
+window.addEventListener('touchcancel',function(){clearTouch()},true);
+window.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')endPtr(e)},true);
+document.addEventListener('visibilitychange',function(){clearTouch();keys={}});
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 
 /* ---------- واجهة ---------- */
@@ -668,16 +677,16 @@ document.addEventListener('click',function(e){
 function previewIdSet(){var d=carDef(S.car);if(!previewId||previewId.split(':')[0]!==S.car)setCarModel(d,S.color)}
 
 /* ---------- السباق ---------- */
-function startRace(){
+function startRace(){clearTouch();keys={};
   initAudio();
   var def=carDef(S.car);setCarModel(def,S.color);car=newCar(def);placeCar();resetSkids();
   world.coins.forEach(function(c){c.visible=true;c.userData.on=true});
   race={t:0,lap:0,laps:LAPS,lapT:0,lapTimes:[],bestLap:null,half:false,count:3.6,go:false,got:0,bank0:0,lastBank:0,bankT:0,lastBeep:4,fin:false,finT:0,earn:0};
   state='count';show(null);hudShow(true);$('result').classList.add('hide');updHud(true);
 }
-function pauseRace(){if(state!=='race'&&state!=='count')return;race.prev=state;state='pause';show('pause');engineOff()}
-function resumeRace(){if(state!=='pause')return;state=race.prev||'race';show(null);lastT=performance.now()}
-function toMenu(){state='menu';race=null;hudShow(false);show('menu');engineOff();var d=carDef(S.car);setCarModel(d,S.color);car=newCar(d);placeCar();el.count.classList.add('hide')}
+function pauseRace(){clearTouch();keys={};if(state!=='race'&&state!=='count')return;race.prev=state;state='pause';show('pause');engineOff()}
+function resumeRace(){clearTouch();keys={};if(state!=='pause')return;state=race.prev||'race';show(null);lastT=performance.now()}
+function toMenu(){clearTouch();keys={};state='menu';race=null;hudShow(false);show('menu');engineOff();var d=carDef(S.car);setCarModel(d,S.color);car=newCar(d);placeCar();el.count.classList.add('hide')}
 function finishRace(){
   race.fin=true;race.finT=0;
   var drift=Math.round(car.bank+car.cur),dc=Math.floor(drift/120),bonus=25;
@@ -807,7 +816,7 @@ function boot(){
   }
   lastT=performance.now();requestAnimationFrame(frame);
 }
-window.__drift={S:S,get car(){return car},get race(){return race},get world(){return world}};
+window.__drift={S:S,get touch(){return touch},get keys(){return keys},get car(){return car},get race(){return race},get world(){return world}};
 boot();
 })();
 
