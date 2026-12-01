@@ -690,7 +690,7 @@ function finishRace(){
 }
 function updHud(force){
   if(!race)return;
-  var sp=Math.round(car.sp*3.6);if(force||el.speed.textContent!==String(sp))el.speed.textContent=sp;
+  var sp=Math.round((car.sp||0)*3.6);if(force||el.speed.textContent!==String(sp))el.speed.textContent=sp;
   var l=Math.min(race.lap+1,race.laps)+' / '+race.laps;if(el.lap.textContent!==l)el.lap.textContent=l;
   el.time.textContent=fmt(race.t);el.best.textContent=fmt(race.bestLap);
   if(car.cur>20){el.drift.classList.remove('hide');el.drift.innerHTML='درفت! <b>'+Math.round(car.cur)+'</b> ×'+car.mult.toFixed(1)}
