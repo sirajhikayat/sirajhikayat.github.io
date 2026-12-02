@@ -459,5 +459,6 @@ $('#back').onclick = () => { if (history.length > 1) history.back(); else locati
 window.addEventListener('hashchange', route);
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__deferred = e; });
 route();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {});
+let __swRef = false; navigator.serviceWorker.addEventListener('controllerchange', () => { if (__swRef) return; __swRef = true; location.reload(); }); }
 })();
