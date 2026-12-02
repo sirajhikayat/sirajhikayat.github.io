@@ -1,3 +1,5 @@
+/* flex-gap probe: Safari <14.1 ignores gap in flexbox */
+(function(){try{var d=document.createElement('div');d.style.cssText='display:flex;position:absolute;left:-9999px;top:0;gap:2px';d.innerHTML='<i style="width:1px;height:1px"></i><i style="width:1px;height:1px"></i>';document.documentElement.appendChild(d);var ok=d.offsetWidth>=4;d.parentNode.removeChild(d);if(!ok)document.documentElement.classList.add('no-flexgap')}catch(e){}})();
 (function () {
 'use strict';
 const $ = s => document.querySelector(s), app = $('#app');
