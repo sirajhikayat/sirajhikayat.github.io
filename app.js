@@ -7,7 +7,6 @@ const store = {
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const CREDIT = 'من إعداد: محمد البحيري، صانع محتوى شاب';
 const CHANNEL = 'https://www.youtube.com/@sirajhikayat-kids';
 const SITE = 'https://sites.google.com/view/siraj-alhikayat';
 const VIDEOS = [
@@ -75,14 +74,16 @@ pages.home = function () {
     <a class="tile" href="#/quran"><i style="background:#e0f3ea">📖</i><b>القرآن الكريم</b><small>١١٤ سورة</small></a>
     <a class="tile" href="#/prayer"><i style="background:#fff0c9">🕌</i><b>مواقيت الصلاة</b><small>حسب موقعك</small></a>
     <a class="tile" href="#/qibla"><i style="background:#e4eefc">🧭</i><b>اتجاه القبلة</b><small>بوصلة</small></a>
+    <a class="tile" href="#/adhkar"><i style="background:#e8f5ef">📿</i><b>الأذكار</b><small>الصباح والمساء وأذكار متنوعة</small></a>
+    <a class="tile" href="#/fiqh"><i style="background:#fff0c9">⚖️</i><b>الفقه</b><small>المذاهب الأربعة</small></a>
     <a class="tile" href="#/stories/videos"><i style="background:#fde8e1">🎬</i><b>حكايات الأنبياء</b><small>فيديوهات للأطفال</small></a>
     <a class="tile" href="#/stories/ask"><i style="background:#efe6fb">❓</i><b>اسأل سراج</b><small>أسئلة وأجوبة من القرآن</small></a>
     <a class="tile" href="#/stories/quiz"><i style="background:#e6f7d9">🏆</i><b>اختبر نفسك</b><small>أسئلة لكل قصة</small></a>
     <a class="tile" href="#/stories/list"><i style="background:#fff0c9">🌙</i><b>قصص الأنبياء</b><small>٨ قصص، لكل قصة أسئلة</small></a>
+    <a class="tile" href="#/night" style="background:#101a3a;border-color:#2b3a6e;color:#e8e6f7"><i style="background:#1c2a55">🌙</i><b style="color:#f4e8b8">حكاية قبل النوم</b><small style="color:#aab3dd">قصة مسموعة بصوت هادئ ومؤقّت للنوم</small></a>
     <a class="tile" href="#/tasbih"><i style="background:#e4eefc">📿</i><b>المسبحة</b><small>عدّاد التسبيح</small></a>
   </div>
-  <div class="card"><b>🌟 آية اليوم</b><div id="vod" style="font-family:AmiriQ,serif;font-size:24px;line-height:2.2;text-align:center;margin-top:6px"></div></div>
-  <p class="credit">${CREDIT}</p>`;
+  <div class="card"><b>🌟 آية اليوم</b><div id="vod" style="font-family:AmiriQ,serif;font-size:24px;line-height:2.2;text-align:center;margin-top:6px"></div></div>`;
   const tick = () => { const e = $('#cd'); if (e) e.textContent = 'باقي ' + countdown(t.next.at); };
   tick(); setTimer(tick);
   // verse of the day: cycles through a fixed set of short well-known verses by exact position (surah, ayah)
@@ -284,12 +285,168 @@ pages.tasbih = function () {
   draw();
 };
 
-pages.about = function () { app.innerHTML = `<div class="card"><img src="logo.png" alt="" style="width:96px;border-radius:24px;display:block;margin:0 auto 8px"><h2 style="text-align:center">مشكاة سراج</h2><p>تطبيق إسلامي للعائلة والأطفال: القرآن الكريم، مواقيت الصلاة، القبلة، وحكايات الأنبياء. بدون ذكاء اصطناعي، وبدون تجسيد للأنبياء أو الأشخاص.</p><p>${CREDIT}</p><p><a href="${CHANNEL}" target="_blank" rel="noopener">قناة اليوتيوب</a> · <a href="${SITE}" target="_blank" rel="noopener">الموقع</a></p></div>`; };
+/* ---------- adhkar ---------- */
+const ADH_TABS = [['morning', '🌅 الصباح والمساء'], ['prayer', '🕌 بعد الصلاة'], ['mix', '📿 أذكار متنوعة']];
+const dhikrCard = it => `<div class="card dhk"><div class="dtx">${esc(it.t)}</div><div class="dft"><span class="chip gold">${it.n > 2 ? 'تُقال ' + AR(it.n) + ' مرات' : it.n === 2 ? 'تُقال مرتين' : 'تُقال مرة'}</span>${it.n > 1 ? `<button class="cnt" data-n="${it.n}">عدّ</button>` : ''}</div></div>`;
+function bindCounters() {
+  app.querySelectorAll('.cnt').forEach(b => { let c = 0; const n = +b.dataset.n; b.onclick = () => { c++; if (c >= n) { b.textContent = 'تم ✓'; b.classList.add('done'); } else b.textContent = AR(c) + '/' + AR(n); }; });
+}
+const ADH_ICON = { sleep: '🌙', wake: '☀️', wc_in: '🚪', wc_out: '🚪', wudu: '💧', out: '🏠', 'in': '🏠', ms_in: '🕌', ms_out: '🕌', food_b: '🍽️', food_a: '🍽️', sneeze: '🤧', majlis: '🗣️', ride: '🚗', travel: '✈️', sad: '😔', karb: '😰', debt: '💰', istighfar: '🤲', tasbih: '📿' };
+const ADH_SRC = '<p class="note">المصدر: «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني. <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener">hisnmuslim.com</a></p>';
+pages.adhkar = function (arg, arg2) {
+  setTimer(null);
+  if (arg === 'c' && arg2) {
+    const c = ADHKAR.find(x => x.k === arg2); if (!c) return location.hash = '#/adhkar';
+    app.innerHTML = `<div class="title"><b style="font-family:inherit;font-size:24px">${esc(c.t)}</b><small>${AR(c.items.length)} ذكر</small></div>${c.items.map(dhikrCard).join('')}${ADH_SRC}<div class="tools"><a class="btn ghost" href="#/adhkar/mix">كل الأذكار</a></div>`;
+    bindCounters(); return;
+  }
+  const tab = (arg === 'prayer' || arg === 'mix') ? arg : 'morning';
+  app.innerHTML = `<div class="seg">${ADH_TABS.map(t => `<button data-t="${t[0]}" class="${tab === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div><div id="body"></div>`;
+  app.querySelectorAll('.seg button').forEach(b => b.onclick = () => location.hash = '#/adhkar/' + b.dataset.t);
+  const B = $('#body');
+  if (tab === 'mix') {
+    B.innerHTML = '<p class="note">اختار الأذكار اللي تناسب موقفك.</p><div class="grid" style="margin-top:6px">' + ADHKAR.filter(x => x.k !== 'morning' && x.k !== 'prayer').map(x => `<a class="tile" href="#/adhkar/c/${x.k}"><i style="background:#e8f5ef">${ADH_ICON[x.k] || '📿'}</i><b style="font-size:15px">${esc(x.t)}</b><small>${AR(x.items.length)} ذكر</small></a>`).join('') + '</div>' + ADH_SRC;
+    return;
+  }
+  const c = ADHKAR.find(x => x.k === tab);
+  B.innerHTML = (tab === 'morning' ? '<p class="note">أذكار الصباح والمساء كما وردت في حصن المسلم، تُقرأ في الصباح والمساء.</p>' : '') + c.items.map(dhikrCard).join('') + ADH_SRC;
+  bindCounters();
+};
+
+/* ---------- fiqh ---------- */
+pages.fiqh = function (k) {
+  setTimer(null);
+  if (!k) {
+    app.innerHTML = `<div class="card ag"><b>⚖️ الفقه بين المذاهب الأربعة</b><p>هنا نعرض ما اتفق عليه أئمة المذاهب الأربعة وما اختلفوا فيه، منقولًا من كتب أهل العلم، بدون ترجيح ولا فتوى.</p><p class="note">لو عندك مسألة في حياتك، اسأل عالمًا تثق به.</p></div>
+    ${FIQH.map(f => `<a class="card sr" href="#/fiqh/${f.k}"><span class="n">${f.icon}</span><div><b>${esc(f.t)}</b><small>اتفاق الأئمة واختلافهم</small></div></a>`).join('')}
+    <p class="note">المصدر الأساسي: «الفقه على المذاهب الأربعة» للشيخ عبد الرحمن الجزيري، و«شرح بلوغ المرام» للشيخ عطية سالم، عبر المكتبة الشاملة.</p>`;
+    return;
+  }
+  const f = FIQH.find(x => x.k === k); if (!f) return location.hash = '#/fiqh';
+  app.innerHTML = `<div class="title"><b style="font-family:inherit;font-size:24px">${f.icon} ${esc(f.t)}</b></div>
+  <div class="card ag"><b>✅ ما اتفق عليه الأئمة</b><p>${esc(f.agree)}</p></div>
+  ${f.rows.map(r => `<div class="card fqr"><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div>`).join('')}
+  ${f.note ? `<div class="card"><b>📌 ملاحظة</b><p>${esc(f.note)}</p></div>` : ''}
+  <div class="card"><b>📚 المصدر</b><p class="note">${esc(f.src[0])}</p><p><a class="chip" href="${f.src[1]}" target="_blank" rel="noopener">الصفحة على المكتبة الشاملة</a></p></div>
+  <p class="note">هذه مقارنة منقولة، وليست فتوى.</p>
+  <div class="tools"><a class="btn ghost" href="#/fiqh">كل المسائل</a></div>`;
+};
+
+pages.about = function () { app.innerHTML = `<div class="card"><img src="logo.png" alt="" style="width:96px;border-radius:24px;display:block;margin:0 auto 8px"><h2 style="text-align:center">واذكر</h2><p>تطبيق إسلامي للعائلة والأطفال: القرآن الكريم، مواقيت الصلاة، القبلة، الأذكار، الفقه بين المذاهب الأربعة، وحكايات الأنبياء. بدون ذكاء اصطناعي، وبدون تجسيد للأنبياء أو الأشخاص.</p><p><a href="${CHANNEL}" target="_blank" rel="noopener">قناة اليوتيوب</a> · <a href="${SITE}" target="_blank" rel="noopener">الموقع</a></p></div>`; };
+
+
+/* ---------- حكاية قبل النوم ---------- */
+var NIGHT = { au: null, id: null, tInt: null, endAt: 0, min: 0 };
+function nightCleanup() {
+  if (NIGHT.tInt) { clearInterval(NIGHT.tInt); NIGHT.tInt = null; }
+  if (NIGHT.au) { try { NIGHT.au.pause(); NIGHT.au.src = ''; } catch (e) {} NIGHT.au = null; }
+  NIGHT.id = null; NIGHT.endAt = 0; NIGHT.min = 0;
+}
+function nightFmt(ms) {
+  ms = Math.max(0, ms); var s = Math.ceil(ms / 1000);
+  return AR(Math.floor(s / 60)) + ':' + ('0' + (s % 60)).slice(-2).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+}
+var __NA_URLS = {};
+function nightSrc(id) {
+  if (!window.__NA || !__NA.length) return 'audio/night/' + id + '.mp3';
+  if (__NA_URLS[id]) return __NA_URLS[id];
+  var L = { younus: [0, 1178541], nuh: [1178541, 1457901], musa: [2636442, 1139661] };
+  var bin = atob(__NA.join(''));
+  var off = L[id][0], len = L[id][1];
+  var u = new Uint8Array(len);
+  for (var i = 0; i < len; i++) u[i] = bin.charCodeAt(off + i);
+  var url = URL.createObjectURL(new Blob([u], { type: 'audio/mpeg' }));
+  __NA_URLS[id] = url;
+  return url;
+}
+pages.night = function (arg) {
+  nightCleanup();
+  if (!arg) {
+    app.innerHTML = '<div class="nwrap"><div class="nstars"></div>' +
+      '<div class="nhead"><span class="nmoon">🌙</span><h2>حكاية قبل النوم</h2>' +
+      '<p>حكايات من القرآن الكريم بصوتٍ هادئ، مع مؤقّت يطفي الصوت لما تنام.</p></div>' +
+      NIGHT_STORIES.map(function (s) {
+        return '<a class="ncard" href="#/night/' + s.id + '" style="border-color:' + s.color + '66">' +
+          '<span class="nic" style="background:' + s.color + '">' + s.icon + '</span>' +
+          '<span class="nbd"><b>' + esc(s.title) + '</b><small>' + esc(s.sub) + '</small></span>' +
+          '<span class="nplay">▶</span></a>';
+      }).join('') +
+      '<p class="nnote">كل الحكايات من القرآن فقط، بدون تجسيد للأنبياء. تعمل بدون إنترنت.</p></div>';
+    return;
+  }
+  const s = NIGHT_STORIES.find(function (x) { return x.id === arg; });
+  if (!s) { location.hash = '#/night'; return; }
+  app.innerHTML = '<div class="nwrap"><div class="nstars"></div>' +
+    '<a class="nback" href="#/night">‹ كل الحكايات</a>' +
+    '<div class="nplayer" style="border-color:' + s.color + '88">' +
+    '<div class="np-head"><span class="nic" style="background:' + s.color + '">' + s.icon + '</span>' +
+    '<span class="nbd"><b>' + esc(s.title) + '</b><small>' + esc(s.sub) + '</small></span></div>' +
+    '<button class="np-btn" id="np-play" aria-label="تشغيل">▶</button>' +
+    '<div class="np-bar" id="np-bar"><i id="np-fill"></i></div>' +
+    '<div class="np-time"><span id="np-cur">٠:٠٠</span><span id="np-dur">--:--</span></div>' +
+    '<div class="np-err" id="np-err" style="display:none">الصوت مش متوفّر دلوقتي — ممكن تقرأ الحكاية تحت.</div>' +
+    '<div class="np-timer-label">⏱ مؤقّت النوم</div>' +
+    '<div class="np-chips">' +
+    '<button data-m="0" class="on">بدون</button><button data-m="15">١٥ د</button><button data-m="30">٣٠ د</button><button data-m="45">٤٥ د</button>' +
+    '</div><div class="np-left" id="np-left"></div></div>' +
+    '<div class="ntext">' + s.lines.map(function (l) {
+      if (l.a) return '<p class="nay">' + esc(l.t) + (l.ref ? ' <span class="nref">﴿' + esc(l.ref) + '﴾</span>' : '') + '</p>';
+      return '<p class="nln">' + esc(l.t) + '</p>';
+    }).join('') + '</div></div>';
+
+  const au = new Audio(nightSrc(s.id));
+  au.preload = 'auto';
+  NIGHT.au = au; NIGHT.id = s.id;
+  const playBtn = $('#np-play'), fill = $('#np-fill'), bar = $('#np-bar'), cur = $('#np-cur'), durEl = $('#np-dur'), left = $('#np-left'), err = $('#np-err');
+
+  au.addEventListener('loadedmetadata', function () { durEl.textContent = nightFmt(au.duration * 1000); });
+  au.addEventListener('error', function () { err.style.display = 'block'; playBtn.disabled = true; playBtn.style.opacity = .4; });
+  au.addEventListener('ended', function () { playBtn.textContent = '▶'; nightSetTimer(0, true); });
+  au.addEventListener('timeupdate', function () {
+    if (au.duration) { fill.style.width = (au.currentTime / au.duration * 100) + '%'; cur.textContent = nightFmt(au.currentTime * 1000); }
+  });
+
+  function nightSetTimer(min, silent) {
+    NIGHT.min = min;
+    app.querySelectorAll('.np-chips button').forEach(function (b) { b.classList.toggle('on', +b.dataset.m === min); });
+    if (NIGHT.tInt) { clearInterval(NIGHT.tInt); NIGHT.tInt = null; }
+    if (!min) { NIGHT.endAt = 0; if (au) au.volume = 1; left.textContent = ''; return; }
+    NIGHT.endAt = Date.now() + min * 60000;
+    NIGHT.tInt = setInterval(function () {
+      const rem = NIGHT.endAt - Date.now();
+      if (rem <= 0) {
+        clearInterval(NIGHT.tInt); NIGHT.tInt = null; NIGHT.endAt = 0;
+        au.pause(); au.volume = 1; playBtn.textContent = '▶';
+        left.textContent = '🌙 انتهى وقت النوم — تصبح على خير';
+        return;
+      }
+      left.textContent = 'هيطفي الصوت بعد ' + nightFmt(rem);
+      if (rem <= 20000) au.volume = Math.max(0, rem / 20000); else if (au.volume < 1 && !silent) au.volume = 1;
+    }, 500);
+  }
+  app.querySelectorAll('.np-chips button').forEach(function (b) { b.onclick = function () { nightSetTimer(+b.dataset.m); }; });
+
+  playBtn.onclick = function () {
+    if (au.paused) {
+      au.play().then(function () { playBtn.textContent = '❚❚'; }).catch(function () { err.style.display = 'block'; err.textContent = 'المتصفح مانع التشغيل — دوس تاني.'; });
+    } else { au.pause(); playBtn.textContent = '▶'; }
+  };
+  bar.onclick = function (e) {
+    if (!au.duration) return;
+    const r = bar.getBoundingClientRect();
+    let frac = (r.right - e.clientX) / r.width; // RTL: اليمين هو البداية
+    frac = Math.min(1, Math.max(0, frac));
+    au.currentTime = frac * au.duration;
+  };
+};
+window.__nightCleanup = nightCleanup;
+
 
 /* ---------- router ---------- */
-const TITLES = { story: 'القصة', tasbih: 'المسبحة', home: 'مشكاة سراج', quran: 'القرآن الكريم', prayer: 'مواقيت الصلاة', qibla: 'اتجاه القبلة', stories: 'حكايات الأنبياء', about: 'عن التطبيق' };
+const TITLES = { story: 'القصة', tasbih: 'المسبحة', home: 'واذكر', quran: 'القرآن الكريم', prayer: 'مواقيت الصلاة', qibla: 'اتجاه القبلة', stories: 'حكايات الأنبياء', adhkar: 'الأذكار', fiqh: 'الفقه', about: 'عن التطبيق', night: 'حكاية قبل النوم' };
 function route() {
   if (stopCompass) { stopCompass(); stopCompass = null; }
+  if (window.__nightCleanup) window.__nightCleanup();
   const h = (location.hash || '#/home').replace(/^#\/?/, '').split('/'), k = pages[h[0]] ? h[0] : 'home';
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.k === (k === 'story' ? 'stories' : k)));
   $('#ttl').textContent = k === 'quran' && h[1] && SURAHS[h[1] - 1] ? 'سورة ' + SURAHS[h[1] - 1][1] : TITLES[k];
