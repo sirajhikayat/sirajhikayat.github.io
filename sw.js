@@ -1,5 +1,5 @@
-const V='mishkat-v3';
-const FILES=['./','index.html','app.js','prayer.js','data.js','quran.js','manifest.webmanifest','AmiriQuran.ttf','icon-192.png','icon-512.png','logo.png'];
+const V='wadhkur-v7';
+const FILES=['./','index.html','app.js','prayer.js','night.js','data.js','quran.js','adhkar.js','fiqh.js','manifest.webmanifest','AmiriQuran.ttf','icon-192.png','icon-512.png','logo.png','privacy.html','na-01.js','na-02.js','na-03.js','na-04.js','na-05.js','na-06.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin)return;
