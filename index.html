@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#0f5e4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مشكاة سراج">
+<meta name="apple-mobile-web-app-title" content="واذكر">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>مشكاة سراج - القرآن والصلاة والقبلة وحكايات الأنبياء</title>
+<title>واذكر - القرآن والصلاة والقبلة والأذكار والفقه وحكايات الأنبياء</title>
 <style>
 @font-face{font-family:"AmiriQ";src:url(AmiriQuran.ttf);font-display:swap}
 :root{--g:#0f5e4d;--g2:#168a6f;--gd:#093d33;--gold:#e9b44c;--gold2:#fff0c9;--cream:#fffaf0;--ink:#16322c;--mut:#5d7a72;--card:#fff;--ln:#e6efe9;--r:22px}
@@ -44,7 +44,7 @@ main{max-width:720px;margin:0 auto;padding:16px}
 .card{background:var(--card);border-radius:var(--r);padding:14px 16px;margin:12px 0;box-shadow:0 3px 12px #0000000d;border:1px solid var(--ln)}
 h3{margin:18px 0 8px;font-size:19px}
 .seg{display:flex;background:#e6efe9;border-radius:16px;padding:4px;gap:4px;margin-bottom:14px}
-.seg button{flex:1;padding:8px 4px;border-radius:12px;color:var(--mut);font-weight:600}
+.seg button{flex:1;padding:8px 2px;border-radius:12px;color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--g);box-shadow:0 2px 8px #0002}
 .btn{display:inline-block;background:var(--g);color:#fff;border-radius:14px;padding:10px 18px;text-decoration:none;font-weight:700}
 .btn.gold{background:var(--gold);color:#4a3200}
@@ -115,10 +115,52 @@ input[type=search],input[type=text],select{width:100%;padding:12px 14px;border-r
 .story .sb{flex:1}.story .sb b{display:block;font-size:18px}.story .sb small{color:var(--mut)}.story .ar{font-size:28px;color:var(--mut)}
 .tapb{width:200px;height:200px;border-radius:50%;margin:16px auto;display:block;background:radial-gradient(circle at 35% 30%,#2aa88a,var(--g) 70%);color:#fff;font-size:64px;font-weight:800;box-shadow:0 12px 26px #0f5e4d55,inset 0 -8px 16px #0004;border:6px solid var(--gold);user-select:none}
 .tapb:active{transform:scale(.96)}
+.dhk .dtx{font-family:AmiriQ,"Traditional Arabic",serif;font-size:22px;line-height:2.15;text-align:justify}
+.dft{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cnt{background:var(--g);color:#fff;border-radius:12px;padding:4px 16px;font-weight:700}
+.cnt.done{background:#27a05b}
+.ag{border:1.5px solid var(--gold);background:#fffdf2}
+.ag p{margin:6px 0 0}
+.fqr{border-right:5px solid var(--g2)}
+.fqr b{color:var(--g)}
+.fqr p{margin:4px 0 0}
+.sr .n{font-size:18px}
+
+/* حكاية قبل النوم */
+.nwrap{position:relative;margin:-16px;padding:18px 16px 26px;min-height:calc(100vh - 140px);background:linear-gradient(180deg,#0b1437 0%,#1a1140 55%,#241a4d 100%);color:#e8e6f7;overflow:hidden}
+.nstars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#ffffffcc,transparent),radial-gradient(1px 1px at 32% 8%,#ffffff99,transparent),radial-gradient(2px 2px at 58% 22%,#fff8dccc,transparent),radial-gradient(1px 1px at 74% 12%,#ffffff99,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#ffffffcc,transparent),radial-gradient(1px 1px at 22% 40%,#ffffff80,transparent),radial-gradient(1px 1px at 66% 46%,#ffffff80,transparent)}
+.nhead{text-align:center;position:relative;padding:6px 0 10px}
+.nhead h2{margin:4px 0;color:#f4e8b8;font-size:24px}
+.nhead p{margin:0;color:#aab3dd;font-size:14px}
+.nmoon{font-size:44px;display:block}
+.ncard{position:relative;display:flex;align-items:center;gap:12px;text-decoration:none;color:#e8e6f7;background:#151f4a;border:1.5px solid;border-radius:20px;padding:14px;margin:12px 0;box-shadow:0 6px 18px #0006}
+.ncard:active{transform:scale(.985)}
+.nic{flex:none;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px}
+.nbd{flex:1}.nbd b{display:block;font-size:18px;color:#f4e8b8}.nbd small{color:#aab3dd}
+.nplay{flex:none;width:38px;height:38px;border-radius:50%;background:#f4e8b8;color:#241a4d;display:flex;align-items:center;justify-content:center;font-size:16px}
+.nnote{position:relative;text-align:center;color:#8f99c9;font-size:13px;margin-top:14px}
+.nback{position:relative;color:#aab3dd;text-decoration:none;font-size:15px;display:inline-block;margin-bottom:8px}
+.nplayer{position:relative;background:#151f4a;border:1.5px solid;border-radius:24px;padding:16px;margin:10px 0 16px;text-align:center;box-shadow:0 8px 22px #0007}
+.np-head{display:flex;align-items:center;gap:12px;text-align:right;margin-bottom:12px}
+.np-btn{width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7ecc2,#e9b44c);color:#241a4d;font-size:34px;font-weight:800;box-shadow:0 8px 20px #0008,inset 0 -5px 10px #0003;display:block;margin:6px auto 12px}
+.np-btn:active{transform:scale(.95)}
+.np-bar{height:9px;background:#0b1437;border-radius:6px;overflow:hidden;cursor:pointer}
+.np-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9b44c,#f4e8b8);border-radius:6px;transition:width .3s linear}
+.np-time{display:flex;justify-content:space-between;color:#aab3dd;font-size:13px;margin-top:6px}
+.np-err{background:#3a1c2e;color:#f0b8c8;border-radius:12px;padding:8px 10px;font-size:13px;margin-top:10px}
+.np-timer-label{color:#aab3dd;font-size:14px;margin:14px 0 8px}
+.np-chips{display:flex;gap:8px;justify-content:center}
+.np-chips button{background:#0b1437;color:#c8cdf0;border:1.5px solid #2b3a6e;border-radius:14px;padding:8px 14px;font-weight:700;font-size:14px}
+.np-chips button.on{background:#f4e8b8;color:#241a4d;border-color:#f4e8b8}
+.np-left{color:#f4e8b8;font-size:13px;margin-top:8px;min-height:18px}
+.ntext{position:relative;background:#101a3a;border-radius:20px;padding:16px;border:1px solid #2b3a6e}
+.nln{margin:0 0 10px;font-size:16px;line-height:1.9;color:#dfe3f8}
+.nay{margin:10px 0;font-family:AmiriQ,"Traditional Arabic",serif;font-size:21px;line-height:2;color:#f4e8b8;background:#0b1437;border:1px solid #3a4a8e;border-radius:14px;padding:10px 12px;text-align:center}
+.nref{font-family:system-ui;font-size:12px;color:#8f99c9;display:block;margin-top:4px}
 </style>
 </head>
 <body>
-<header class="top"><button class="back" id="back" aria-label="رجوع">›</button><img src="icon-192.png" alt="" class="lg"><h1 id="ttl">مشكاة سراج</h1><span id="hij" style="font-size:12px;opacity:.9"></span></header>
+<header class="top"><button class="back" id="back" aria-label="رجوع">›</button><img src="icon-192.png" alt="" class="lg"><h1 id="ttl">واذكر</h1><span id="hij" style="font-size:12px;opacity:.9"></span></header>
 <main id="app"></main>
 <nav class="nav" id="nav">
  <a href="#/home" data-k="home"><i>🏠</i>الرئيسية</a>
@@ -129,7 +171,16 @@ input[type=search],input[type=text],select{width:100%;padding:12px 14px;border-r
 </nav>
 <script src="data.js"></script>
 <script src="quran.js"></script>
+<script src="adhkar.js"></script>
+<script src="fiqh.js"></script>
 <script src="prayer.js"></script>
+<script src="na-01.js"></script>
+<script src="na-02.js"></script>
+<script src="na-03.js"></script>
+<script src="na-04.js"></script>
+<script src="na-05.js"></script>
+<script src="na-06.js"></script>
+<script src="night.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
