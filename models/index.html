@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>امتحانات استرشادية - الصف الثالث الإعدادي - الترم الأول</title>
+<title>امتحانات استرشادية ٢٠٢١ - الصف الثالث الإعدادي - الترم الأول</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -52,6 +52,8 @@ button{font-family:inherit}
 .rev .it b{color:#1d6b3d}
 .note{font-size:13.5px;color:#5b6b80;line-height:1.7}
 .foot{text-align:center;font-size:13px;color:#7b8a9e;margin-top:18px}
+.warn{background:#fff7e6;border:2px solid #f0b429}
+.warn h2{color:#8a5b00}
 .hide{display:none}
 @media (max-width:420px){
  .qtxt{font-size:18.5px}
@@ -64,12 +66,17 @@ button{font-family:inherit}
 <div class="wrap">
 <div class="top">
   <h1 id="ttl">امتحانات استرشادية - الصف الثالث الإعدادي</h1>
-  <p class="sub">الفصل الدراسي الأول · مجمع التخصصات · وزارة التربية والتعليم</p>
+  <p class="sub">نماذج فبراير ٢٠٢١ · الفصل الدراسي الأول · وزارة التربية والتعليم</p>
   <div class="meta" id="meta"></div>
   <div class="bar" id="barwrap"><span id="bar"></span></div>
 </div>
 
 <div id="home">
+  <div class="card warn">
+    <h2>تنبيه مهم</h2>
+    <p class="note">الأسئلة في هذه الصفحة من النماذج الاسترشادية الرسمية اللي نزّلتها الوزارة على موقعها في <b>فبراير ٢٠٢١</b>، يعني <b>منهج قديم</b> ومش منهج ٢٠٢٦/٢٠٢٧.</p>
+    <p class="note">نماذج العام الدراسي ٢٠٢٦/٢٠٢٧ (المنهج الجديد) موجودة عندي وبتتجهز للرفع هنا، وهتاخد مكان الصفحة دي.</p>
+  </div>
   <div class="card">
     <h2>اختر المادة</h2>
     <p class="hint">الأسئلة منقولة كما وردت في النماذج الاسترشادية الرسمية (٣ نماذج).</p>
@@ -105,7 +112,7 @@ button{font-family:inherit}
   </div>
 </div>
 
-<div class="foot">المصدر: moe.gov.eg - النماذج الاسترشادية للصف الثالث الإعدادي، الترم الأول</div>
+<div class="foot">المصدر: moe.gov.eg - النماذج الاسترشادية المنشورة في فبراير ٢٠٢١ (منهج قديم)</div>
 </div>
 
 <script>
@@ -127,7 +134,7 @@ function show(which){
 }
 
 function renderHome(){
-  el('ttl').innerHTML = 'امتحانات استرشادية - الصف الثالث الإعدادي';
+  el('ttl').innerHTML = 'امتحانات استرشادية ٢٠٢١ - الصف الثالث الإعدادي';
   el('meta').innerHTML = '';
   var box = el('subjlist');
   box.innerHTML = '';
