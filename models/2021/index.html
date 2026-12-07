@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحانات استرشادية ٢٠٢١ - الصف الثالث الإعدادي - الترم الأول</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef2f8;color:#17202c;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px 40px}
+.top{background:#1f3d7a;color:#fff;border-radius:0 0 16px 16px;padding:14px 14px 12px;margin:0 -12px 12px;position:-webkit-sticky;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.top h1{font-size:17px;margin:0 0 2px;font-weight:700}
+.top .sub{font-size:13px;opacity:.85;margin:0}
+.meta{font-size:13px;opacity:.9;margin-top:6px}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:5px;margin-top:8px;overflow:hidden}
+.bar > span{display:block;height:8px;width:0;background:#ffd24a;border-radius:5px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.card h2{font-size:19px;margin:0 0 10px}
+.hint{font-size:14px;color:#5b6b80;margin:0 0 12px}
+button{font-family:inherit}
+.subj{display:block;width:100%;text-align:right;font-size:19px;font-weight:600;color:#17202c;background:#f7f9fd;border:2px solid #d6deea;border-radius:12px;padding:14px;margin:0 0 10px;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:rgba(31,61,122,.15)}
+.subj .cnt{display:block;font-size:14px;font-weight:400;color:#5b6b80;margin-top:2px}
+.subj:active{background:#eaf0fb}
+.model{display:inline-block;width:100%;text-align:center;font-size:19px;font-weight:700;color:#fff;background:#2f6fd0;border:0;border-radius:12px;padding:14px;margin:0 0 10px;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.15)}
+.model .cnt{display:block;font-size:13px;font-weight:400;opacity:.9}
+.model:active{background:#255ab0}
+.qtxt{font-size:20px;font-weight:600;line-height:1.8;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:right;font-size:19px;line-height:1.6;color:#17202c;background:#fbfcfe;border:2px solid #d6deea;border-radius:12px;padding:13px 14px;margin:0 0 10px;min-height:54px;cursor:pointer;-webkit-tap-highlight-color:rgba(31,61,122,.12)}
+.opt .k{display:inline-block;min-width:26px;font-weight:700;color:#2f6fd0}
+.opt:active{background:#eef3fb}
+.opt.right{background:#e7f8ee;border-color:#2e9e5b}
+.opt.right .k{color:#227a45}
+.opt.wrong{background:#fdecec;border-color:#d64545}
+.opt.wrong .k{color:#b03131}
+.opt.reveal{background:#e7f8ee;border-color:#2e9e5b}
+.opt:disabled{cursor:default;opacity:1}
+.fb{font-size:17px;font-weight:600;border-radius:10px;padding:10px 12px;margin:4px 0 12px}
+.fb.ok{background:#e7f8ee;color:#1d6b3d}
+.fb.no{background:#fdecec;color:#9c2b2b}
+.go{display:block;width:100%;font-size:19px;font-weight:700;color:#fff;background:#1f3d7a;border:0;border-radius:12px;padding:15px;min-height:56px;cursor:pointer}
+.go:active{background:#16305f}
+.go.alt{background:#5b6b80}
+.go.alt:active{background:#45536a}
+.src{font-size:13px;color:#7b8a9e;margin:10px 0 0}
+.score{font-size:46px;font-weight:800;color:#1f3d7a;text-align:center;margin:6px 0 0;line-height:1.2}
+.score small{display:block;font-size:15px;font-weight:600;color:#5b6b80;margin-top:4px}
+.msg{text-align:center;font-size:18px;font-weight:600;margin:10px 0 4px}
+.rev{border-top:1px dashed #d6deea;margin-top:12px;padding-top:10px}
+.rev h3{font-size:16px;margin:0 0 8px;color:#9c2b2b}
+.rev .it{font-size:16px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid #eef2f8}
+.rev .it b{color:#1d6b3d}
+.note{font-size:13.5px;color:#5b6b80;line-height:1.7}
+.foot{text-align:center;font-size:13px;color:#7b8a9e;margin-top:18px}
+.warn{background:#fff7e6;border:2px solid #f0b429}
+.warn h2{color:#8a5b00}
+.hide{display:none}
+@media (max-width:420px){
+ .qtxt{font-size:18.5px}
+ .opt{font-size:18px}
+ .subj,.model,.go{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <h1 id="ttl">امتحانات استرشادية - الصف الثالث الإعدادي</h1>
+  <p class="sub">نماذج فبراير ٢٠٢١ · الفصل الدراسي الأول · وزارة التربية والتعليم</p>
+  <div class="meta" id="meta"></div>
+  <div class="bar" id="barwrap"><span id="bar"></span></div>
+</div>
+
+<div id="home">
+  <div class="card warn">
+    <h2>تنبيه مهم</h2>
+    <p class="note">الأسئلة في هذه الصفحة من النماذج الاسترشادية الرسمية اللي نزّلتها الوزارة على موقعها في <b>فبراير ٢٠٢١</b>، يعني <b>منهج قديم</b> ومش منهج ٢٠٢٦/٢٠٢٧.</p>
+    <p class="note">نماذج العام الدراسي ٢٠٢٦/٢٠٢٧ (المنهج الجديد) موجودة عندي وبتتجهز للرفع هنا، وهتاخد مكان الصفحة دي.</p>
+  </div>
+  <div class="card">
+    <h2>اختر المادة</h2>
+    <p class="hint">الأسئلة منقولة كما وردت في النماذج الاسترشادية الرسمية (٣ نماذج).</p>
+    <div id="subjlist"></div>
+  </div>
+  <div class="card">
+    <p class="note">التصحيح فوري: تختار الإجابة فتظهر لك الصحيحة مباشرة مع درجتك أولًا بأول. أسئلة النماذج كلها اختيار من متعدد.</p>
+  </div>
+</div>
+
+<div id="quiz" class="hide">
+  <div class="card">
+    <div class="qtxt" id="qtxt"></div>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide"></div>
+    <button type="button" class="go hide" id="nextbtn">السؤال التالي</button>
+    <p class="src" id="qsrc"></p>
+  </div>
+</div>
+
+<div id="result" class="hide">
+  <div class="card">
+    <h2 id="rtitle" style="text-align:center"></h2>
+    <div class="score" id="rscore"></div>
+    <div class="msg" id="rmsg"></div>
+    <div id="rrev"></div>
+    <div style="margin-top:14px">
+      <button type="button" class="go" id="againbtn">إعادة الامتحان</button>
+    </div>
+    <div style="margin-top:10px">
+      <button type="button" class="go alt" id="homebtn">اختر امتحانًا آخر</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">المصدر: moe.gov.eg - النماذج الاسترشادية المنشورة في فبراير ٢٠٢١ (منهج قديم)</div>
+</div>
+
+<script>
+var DATA = {"subjects":[{"id":"ar","name":"اللغة العربية","hint":"نصوص وقواعد"},{"id":"en","name":"اللغة الإنجليزية","hint":"English"},{"id":"so","name":"الدراسات الاجتماعية","hint":"تاريخ وجغرافيا"},{"id":"ma","name":"الرياضيات","hint":"جبر وهندسة"},{"id":"sc","name":"العلوم","hint":"فيزياء وأحياء وفلك"}],"questions":[{"s":"ar","m":1,"p":1,"n":1,"t":"معنى (نبوغها) .........","o":["تفوقها","طموحها","إصرارها","ضعفها"],"a":0},{"s":"ar","m":1,"p":1,"n":2,"t":"جمع (العلم) .........","o":["العلماء","المعالم","العلوم","الأعلام"],"a":2},{"s":"ar","m":1,"p":1,"n":3,"t":"إعراب (نبوغ) .........","o":["فاعل","مبتدأ","مفعول به","مضاف إليه"],"a":0},{"s":"ar","m":1,"p":1,"n":4,"t":"إعراب (الشديد) .........","o":["بدل","نعت","اسم معطوف","فاعل"],"a":1},{"s":"ar","m":1,"p":1,"n":5,"t":"وقفت شجرة الدر العلاقة بين زوجها وبين .........","o":["أصحابها","قومها","جيرانها","خلفائها"],"a":1},{"s":"ar","m":1,"p":1,"n":6,"t":"معنى (هونا) .........","o":["سكينة ووقار","ضعف وانكسار","خوف وذل"],"a":0},{"s":"ar","m":1,"p":1,"n":7,"t":"مضاد (الجاهلون) .........","o":["المتعلمون","الحكماء","الأقوياء","الباحثون"],"a":1},{"s":"ar","m":1,"p":1,"n":8,"t":"إعراب (يمشون) فعل مضارع مرفوع بـ .........","o":["الواو","الضمة","ثبوت النون","ليس مما سبق"],"a":2},{"s":"ar","m":1,"p":1,"n":9,"t":"توضح الآيات السابقة .........","o":["الإسراع في التوبة","الإخلاص في العبادة","الحفاظ على الحقوق","الاعتدال في الإنفاق"],"a":1},{"s":"ar","m":1,"p":1,"n":10,"t":"بين (سجدا وقياما) .........","o":["ترادف","تماثل","تضاد","ليس مما سبق"],"a":2},{"s":"en","m":1,"p":1,"n":1,"t":"What are the special foods ......... at the festival?","o":["eating","ate","eat","eaten"],"a":3},{"s":"en","m":1,"p":1,"n":2,"t":"This ......... Hassan's car. He doesn't have one.","o":["must be","can't be","might be","won't be"],"a":1},{"s":"en","m":1,"p":1,"n":3,"t":"The photo shows Alexandria in 1990, ......... my parents lived there.","o":["when","where","who","which"],"a":1},{"s":"en","m":1,"p":1,"n":4,"t":"Salt is often used to ......... fish.","o":["pack","preserve","decorate","celebrate"],"a":1},{"s":"en","m":1,"p":1,"n":5,"t":"There are many ......... that go around the sun.","o":["stars","vehicles","plants","planets"],"a":3},{"s":"en","m":1,"p":1,"n":6,"t":"I could hear him because he has a very loud ......... .","o":["voice","sound","graph","ability"],"a":0},{"s":"so","m":1,"p":2,"n":1,"t":"يتشابه مناخ الإقليم الاستوائي مع مناخ إقليم غرب أوروبا في .........","o":["مطر طوال العام","ارتفاع درجة الحرارة صيفا","انخفاض درجة الحرارة شتاء","سقوط الثلوج"],"a":0},{"s":"so","m":1,"p":2,"n":2,"t":"من الدول ذات الرعاية الطبية الفائقة دولة .........","o":["روسيا","نيبال","الإمارات","مصر"],"a":2},{"s":"so","m":1,"p":2,"n":3,"t":"في ظل الحكم العثماني تضمنت الطبقة الوسطى في مصر .........","o":["الأتراك","المماليك","المشايخ والعلماء","الحرفيين"],"a":2},{"s":"so","m":1,"p":2,"n":4,"t":"أقر دستور ١٩٢٣م مبادئ حقوق الإنسان في .........","o":["المساواة","الاستقلال","إنهاء الاحتلال البريطاني لمصر","إنهاء الأحكام العرفية"],"a":0},{"s":"so","m":1,"p":2,"n":5,"t":"أنشأ محمد علي أول ترسانة للأسطول البحري في .........","o":["بولاق","الإسكندرية","دمياط","أسوان"],"a":0},{"s":"ma","m":1,"p":2,"n":1,"t":"إذا كان: (٤، أ) ∈ د حيث د(س) = س + ١، فإن: أ = .........","o":["٣","٤","٥","٦"],"a":2},{"s":"ma","m":1,"p":2,"n":2,"t":"إذا كانت (س + ٣، ٦) تقع على محور الصادات، فإن: س = .........","o":["صفر","-٣","٣","٦"],"a":1},{"s":"ma","m":1,"p":2,"n":3,"t":"إذا كانت ص تتناسب طرديا مع س وكانت ص = ٦ عندما س = ٣، فإن قيمة ص عندما س = ٥ هو .........","o":["٥","٨","٩","١٠"],"a":3},{"s":"ma","m":1,"p":2,"n":5,"t":"الوسط الحسابي للقيم: ١، ٢، ٣، ٤، ٥ = .........","o":["٢","٣","٤","٥"],"a":1},{"s":"ma","m":1,"p":2,"n":7,"t":"إذا كان طا ٣س = √٣ حيث س زاوية حادة، فإن: ق(∠س) = .........","o":["١٠","١٥","٢٠","٣٠"],"a":2},{"s":"ma","m":1,"p":2,"n":8,"t":"إذا كانت: أ(٥، ٧)، ب(١، -١)، فإن: منتصف أب هي النقطة .........","o":["(٣، ٣)","(٣، ٢)","(٤، ٢)","(٦، ٦)"],"a":0},{"s":"sc","m":1,"p":3,"n":1,"t":"العاملان اللذان يمكن بهما وصف حركة جسم هما .........","o":["السرعة والزمن","المسافة والزمن","المساحة والزمن","الإزاحة والسرعة"],"a":1},{"s":"sc","m":1,"p":3,"n":2,"t":"من أمثلة الكميات الفيزيائية المتجهة .........","o":["الكتلة","الزمن","الطول","الإزاحة"],"a":3},{"s":"sc","m":1,"p":3,"n":3,"t":"من أمثلة الكائنات الحية التي تتكاثر بالتبرعم .........","o":["فطر عش الغراب","فطر الخميرة","نجم البحر","الأميبا"],"a":1},{"s":"sc","m":1,"p":3,"n":4,"t":"مرآة كروية نصف قطرها ٢٠ سم يكون بعدها البؤري .........","o":["٤٠ سم","٢٠ سم","١٠ سم","٥ سم"],"a":2},{"s":"sc","m":1,"p":3,"n":5,"t":"الشعاع الضوئي مارا بالمركز البصري للعدسة المحدبة فإنه ينفذ .........","o":["مارا بالبؤرة","موازيا للمحور الأصلي","دون أن يعاني انكسارا","منعكسًا على نفسه"],"a":2},{"s":"sc","m":1,"p":3,"n":6,"t":"تقع المجموعة الشمسية في .........","o":["منتصف المجرة","حافة المجرة الدائرية","السديم","أحد أذرع المجرة اللولبية"],"a":3},{"s":"ar","m":2,"p":1,"n":1,"t":"معنى (تتوقى) .........","o":["تخشى","تنظر","ترصد","ترجو"],"a":0},{"s":"ar","m":2,"p":1,"n":2,"t":"مضاد (الرحيل) .........","o":["السفر","الأمن","الاستقرار","الحياة"],"a":2},{"s":"ar","m":2,"p":1,"n":3,"t":"(تتوقى قبل الرحيل الرحيلا) تعبير يوحي بـ .........","o":["الخوف","الهدوء","الرجاء","الأمل"],"a":0},{"s":"ar","m":2,"p":1,"n":4,"t":"إعراب (الرحيلا) .........","o":["مبتدأ","فاعل","مضاف إليه","مفعول به"],"a":3},{"s":"ar","m":2,"p":1,"n":5,"t":"إعراب (تتوقى) فعل مضارع .........","o":["مرفوع","مجزوم","منصوب","مبني"],"a":0},{"s":"ar","m":2,"p":1,"n":6,"t":"مضاد (تعميم) .........","o":["ترتيب","تنظيم","تخصيص"],"a":2},{"s":"ar","m":2,"p":1,"n":7,"t":"معنى (ذاع) .........","o":["ارتبط","انطلق","انتشر","اكتشف"],"a":2},{"s":"ar","m":2,"p":1,"n":8,"t":"مفرد (معاهد) .........","o":["عهد","عهدة","معهد","موعد"],"a":2},{"s":"ar","m":2,"p":1,"n":9,"t":"إعراب (الأمر) .........","o":["مبتدأ","فاعل","مفعول به","صفة"],"a":1},{"s":"ar","m":2,"p":1,"n":10,"t":"إعراب (العلماء) .........","o":["مضاف إليه","حال","اسم مجرور","خبر"],"a":0},{"s":"en","m":2,"p":1,"n":1,"t":"In Australia, the start of spring ......... in September every year.","o":["is celebrating","is being celebrated","is celebrated","was celebrated"],"a":2},{"s":"en","m":2,"p":1,"n":2,"t":"It is dangerous to walk in that road because there is no ......... .","o":["traffic","ground","pavement","car"],"a":2},{"s":"en","m":2,"p":1,"n":3,"t":"You ......... swim too far from your boat when you go diving.","o":["shouldn't","should","haven't","aren't"],"a":0},{"s":"en","m":2,"p":1,"n":4,"t":"I would like to eat ......... eggs for breakfast.","o":["boil","boiling","boiled","boils"],"a":2},{"s":"en","m":2,"p":1,"n":5,"t":"Sara's family enjoyed their holiday in Alex and they want to ...... again.","o":["go back","go forward","go off","go in"],"a":0},{"s":"en","m":2,"p":1,"n":6,"t":"She got a ......... for winning the sports competition.","o":["present","model","medal","price"],"a":2},{"s":"so","m":2,"p":2,"n":1,"t":"يفصل قارة آسيا عن قارة أفريقيا مضيق .........","o":["جبل طارق","باب المندب","هرمز","صقلية"],"a":1},{"s":"so","m":2,"p":2,"n":2,"t":"يتركز سكان قارة أمريكا الجنوبية على السهول، مثل سهول .........","o":["المسيسيبي","نهري مري ودارلنج","نهر البانجستي","الأورينوكو"],"a":3},{"s":"so","m":2,"p":2,"n":3,"t":"تجلت الوحدة الوطنية بين جميع فئات الشعب المصري في أحداث .........","o":["الثورة العربية","ثورة القاهرة الأولى","ثورة القاهرة الثانية","ثورة ١٩١٩م"],"a":3},{"s":"so","m":2,"p":2,"n":4,"t":"من الشخصيات الوطنية التي أثرت في التعليم في عهد محمد علي .........","o":["رفاعة الطهطاوي","الشيخ السادات","محمد كريم","عمر مكرم"],"a":0},{"s":"so","m":2,"p":2,"n":5,"t":"أحد النتائج الاقتصادية للحملة الفرنسية على مصر .........","o":["إنشاء الديوان العام","اكتشاف حجر رشيد","تأليف كتاب وصف مصر","إنشاء مصانع للنسيج"],"a":3},{"s":"ma","m":2,"p":2,"n":1,"t":"الدالة د حيث د(س) = س⁴ - ٢س + ٧ كثيرة الحدود من الدرجة .........","o":["الأولى","الثانية","الثالثة","الرابعة"],"a":3},{"s":"ma","m":2,"p":2,"n":2,"t":"إذا كان: ص تتناسب طرديا مع س، وكانت س = ١ عندما ص = ٤ فإن ثابت التناسب = .........","o":["١","-١","٤","-٤"],"a":2},{"s":"ma","m":2,"p":2,"n":3,"t":"إذا كان: أ/ب = ٣/٤، فإن: ٤أ - ٣ب + ٥ = .........","o":["٤","٣","٥","٧"],"a":2},{"s":"ma","m":2,"p":2,"n":4,"t":"إذا كانت النقطة (٥، ٣ - ع) تقع على محور السينات، فإن ع = .........","o":["صفر","-٣","٥","٣"],"a":3},{"s":"ma","m":2,"p":2,"n":5,"t":"المدى لمجموعة القيم ٢٣، ٢٢، ١٥، ١٨، ١٧ = .........","o":["٨","١٨","١٩","٢٣"],"a":0},{"s":"ma","m":2,"p":2,"n":6,"t":"ميل المستقيم العمودي على المستقيم المار بالنقطتين: (-١، ٢)، (٥، ٠) = .........","o":["٣","-٣","٢/٣","-١/٣"],"a":0},{"s":"ma","m":2,"p":2,"n":7,"t":"المستقيم الذي معادلته ٢س + ٥ص - ١٠ = ٠ يقطع من محور السينات جزءًا طوله .... وحدة طول","o":["٢","٥/٢","٥","٢/٥"],"a":2},{"s":"ma","m":2,"p":2,"n":8,"t":"إذا كان حا س = ١/٢ حيث س زاوية حادة، فإن: ق(∠س) = .........","o":["٣٠","٤٥","٦٠","٩٠"],"a":0},{"s":"sc","m":2,"p":3,"n":2,"t":"إذا سقط شعاع ضوئي، بحيث يكون مارا ببؤرة المرآة المقعرة فإنه .........","o":["ينعكس موازيا للمحور الأصلي","ينعكس على نفسه","ينعكس مارا بمركز التكور","ينعكس مارا بقطب المرآة"],"a":0},{"s":"sc","m":2,"p":3,"n":3,"t":"من أمثلة الكميات الفيزيائية القياسية .........","o":["الكتلة","العجلة","القوة","الإزاحة"],"a":0},{"s":"sc","m":2,"p":3,"n":4,"t":"عدسة محدبة بعدها البؤري ٢٠ سم يكون نصف قطرها .........","o":["٤٠ سم","٢٠ سم","١٠ سم","٥ سم"],"a":0},{"s":"sc","m":2,"p":3,"n":5,"t":"من وحدات قياس السرعة .........","o":["م/ث","م/ث²","م","ث"],"a":0},{"s":"sc","m":2,"p":3,"n":6,"t":"تكون الكون من تلاحم جسيمات .........","o":["أكسجين ونيتروجين","هيدروجين وهيليوم","هيدروجين وأكسجين","نيتروجين وهيليوم"],"a":1},{"s":"sc","m":2,"p":3,"n":7,"t":"النسل الناتج من التكاثر اللاجنسي يكتسب صفاتا ......... عن الكائن الحي الأصلي.","o":["مختلفة","متطابقة","بها اختلافات كبيرة","بها اختلافات قليلة"],"a":1},{"s":"ar","m":3,"p":1,"n":1,"t":"معنى (أجل) .........","o":["أشهر","أبرز","أعظم","أشمل"],"a":2},{"s":"ar","m":3,"p":1,"n":2,"t":"مضاد (يخفض) .........","o":["يقبل","يرفع","يمنع","ينظم"],"a":1},{"s":"ar","m":3,"p":1,"n":3,"t":"(الجهل - العلم) بينهما .........","o":["ترادف","تضاد","تكامل","تجانس"],"a":1},{"s":"ar","m":3,"p":1,"n":4,"t":"إعراب \"أمة\" .........","o":["تمييز","حال","مفعول به","مفعول مطلق"],"a":2},{"s":"ar","m":3,"p":1,"n":5,"t":"إعراب (مقام) .........","o":["مبتدأ","مضاف إليه","مفعول به","خبر"],"a":1},{"s":"ar","m":3,"p":1,"n":6,"t":"مفرد (حكام) .........","o":["حاكم","حكيم","حكمة","محكوم"],"a":0},{"s":"ar","m":3,"p":1,"n":7,"t":"معنى (تعد) .........","o":["ترتقى","تشتمل","تعتبر","تكتمل"],"a":2},{"s":"ar","m":3,"p":1,"n":8,"t":"جددت الكنيسة المعلقة في عهد الخليفة العباسي .........","o":["الأمين","المأمون","المتوكل","هارون الرشيد"],"a":3},{"s":"ar","m":3,"p":1,"n":9,"t":"إعراب (سلاطين) .........","o":["مبتدأ","مضاف إليه","فاعل","خبر"],"a":1},{"s":"ar","m":3,"p":1,"n":10,"t":"إعراب (التاريخية) .........","o":["نعت","حال","خبر","تمييز"],"a":0},{"s":"en","m":3,"p":1,"n":1,"t":"When tourists want to know something about the country they are visiting, they go to the ......... .","o":["youth hostel","police station","tourist information centre","bazaar"],"a":2},{"s":"en","m":3,"p":1,"n":2,"t":"......... stories show us how to solve problems.","o":["Adventure","Historical","Travel","Detective"],"a":3},{"s":"en","m":3,"p":1,"n":3,"t":"My grandfather was very intelligent, and he got several ......... .","o":["sums","awards","brains","months"],"a":1},{"s":"en","m":3,"p":1,"n":4,"t":"This programme focuses ...... developing your ability to work in a team.","o":["on","with","from","of"],"a":0},{"s":"en","m":3,"p":1,"n":5,"t":"My sister is very polite. ......... , she is very active.","o":["Not more","one more","In addition to","Furthermore"],"a":3},{"s":"en","m":3,"p":1,"n":6,"t":"I ......... come to your office last week because I was ill.","o":["could","didn't have to","wasn't able to","weren't able to"],"a":2},{"s":"so","m":3,"p":2,"n":1,"t":"تتشابه تضاريس قارة استراليا مع تضاريس قارة .........","o":["أوروبا","أفريقيا","أمريكا الشمالية","أمريكا الجنوبية"],"a":1},{"s":"so","m":3,"p":2,"n":2,"t":"تُعد الأغلبية العظمى من سكان الوطن العربي من السلالة .........","o":["القوقازية","المغولية","الزنجية","النقية"],"a":0},{"s":"so","m":3,"p":2,"n":3,"t":"أدرك (محمد علي) أهمية نهر النيل للأمن القومي فقام بضم .........","o":["الشام","السودان","الجزيرة العربية","اليونان"],"a":1},{"s":"so","m":3,"p":2,"n":4,"t":"كافح (إسماعيل) قضية التمييز العنصري وتحقيق المساواة بين أبناء القارة الإفريقية فقام بتوسعاته في .........","o":["الأقاليم الاستوائية","ساحل البحر الأحمر","شمال أفريقيا","سواحل الشام"],"a":0},{"s":"so","m":3,"p":2,"n":5,"t":"حصل ديليسبس على امتياز حفر شركة قناة السويس في عهد الخديوي .........","o":["إسماعيل","سعيد","عباس","توفيق"],"a":1},{"s":"ma","m":3,"p":2,"n":1,"t":"إذا كانت س/ص = ع/ل = ٢/٣، فإن (س + ٢ع)/(ص + ٢ل) = .........","o":["٢/٣","٣/٢","١/٣","٤/٩"],"a":0},{"s":"ma","m":3,"p":2,"n":2,"t":"إذا كان: ن(س) = ٥، ن(ص × س) = ١٠، فإن: ن(ص) = .........","o":["١","٢","٣","٤"],"a":1},{"s":"ma","m":3,"p":2,"n":3,"t":"أبسط مقاييس التشتت هو .........","o":["الوسط الحسابي","الوسيط","المدى","المنوال"],"a":2},{"s":"ma","m":3,"p":2,"n":4,"t":"الرابع المتناسب للأعداد ٤، ١٢، ١٦ هو .........","o":["٢٤","٢٤±","٤٨","٤٨±"],"a":2},{"s":"ma","m":3,"p":2,"n":5,"t":"إذا كان: ق(∠أ) = ٧٥°، حا ب = حتا أ، حيث ب زاوية حادة، فإن: ق(∠ب) = .........°","o":["٤٥","٧٥","١٥","١٠٥"],"a":2},{"s":"ma","m":3,"p":2,"n":6,"t":"في المثلث أ ب ج القائم الزاوية في ج (أ ج = ٦ سم، ب ج = ٨ سم)، جتا أ × جتا ب = .........","o":["صفر","١","٦","٠,٤٨"],"a":3},{"s":"ma","m":3,"p":2,"n":7,"t":"حاصل ضرب ميلي المستقيمين المتعامدين = .........","o":["١","١±","-١","صفر"],"a":2},{"s":"ma","m":3,"p":2,"n":8,"t":"إذا كانت: أ(٥، ٧)، ب(١، -١)، فإن: منتصف أب هي النقطة .........","o":["(٣، ٤)","(٣، ٢)","(٣، ٣)","(٢، ٣)"],"a":2},{"s":"sc","m":3,"p":3,"n":1,"t":"قدرة بعض الكائنات على تعويض الأجزاء المفقودة منها تسمى .........","o":["التجدد","التبرعم","الانقسام ثنائي","التكاثر الخضري"],"a":0},{"s":"sc","m":3,"p":3,"n":2,"t":"قرص غازي مستدير كون كواكب المجموعة الشمسية هو .........","o":["المجرة","السديم","الانفجار العظيم","الكون"],"a":1},{"s":"sc","m":3,"p":3,"n":3,"t":"سقط شعاع ضوئي على مرآة مستوية بزاوية سقوط تساوى ٣٠° فإنه ينعكس بحيث تكون زاوية الانعكاس مساوية .........","o":["٣٠°","٦٠°","٩٠°","١٨٠°"],"a":0},{"s":"sc","m":3,"p":3,"n":4,"t":"عيب الإبصار الناشئ عن نقص قطر كرة العين يسمى .........","o":["قصر نظر","المياه بيضاء","المياه زرقاء","طول نظر"],"a":0},{"s":"sc","m":3,"p":3,"n":5,"t":"إذا تحرك جسم من السكون بانتظام حتى بلغت سرعته ١٠ م/ث بعد ثانيتين من بدء الحركة يكون التغير في سرعة الجسم خلال ثانيتين يساوي .... م/ث²","o":["صفر","٥","١٠","٢٠"],"a":1},{"s":"sc","m":3,"p":3,"n":6,"t":"ناتج قسمة المسافة الكلية التي يقطعها الجسم المتحرك على الزمن الكلى المستغرق لقطع هذه المسافة يساوى .........","o":["السرعة النهائية","الإزاحة","السرعة المتوسطة","السرعة النسبية"],"a":2}]};
+var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function toAr(n){ n = String(n); var out = ''; for (var i=0;i<n.length;i++){ var d = AR[parseInt(n.charAt(i),10)]; out += (d===undefined? n.charAt(i) : d); } return out; }
+function el(id){ return document.getElementById(id); }
+function subName(id){ for (var i=0;i<DATA.subjects.length;i++){ if (DATA.subjects[i].id===id) return DATA.subjects[i].name; } return id; }
+function listFor(s,m){ var out=[]; for (var i=0;i<DATA.questions.length;i++){ var q=DATA.questions[i]; if (q.s===s && q.m===m) out.push(q); } return out; }
+function modelsFor(s){ var seen={}, out=[]; for (var i=0;i<DATA.questions.length;i++){ var q=DATA.questions[i]; if (q.s===s && !seen[q.m]){ seen[q.m]=1; out.push(q.m); } } out.sort(); return out; }
+
+var st = { s:null, m:null, list:[], i:0, answered:false, score:0, wrong:[] };
+
+function show(which){
+  el('home').className = (which==='home') ? '' : 'hide';
+  el('quiz').className = (which==='quiz') ? '' : 'hide';
+  el('result').className = (which==='result') ? '' : 'hide';
+  el('barwrap').className = (which==='quiz') ? 'bar' : 'hide';
+}
+
+function renderHome(){
+  el('ttl').innerHTML = 'امتحانات استرشادية ٢٠٢١ - الصف الثالث الإعدادي';
+  el('meta').innerHTML = '';
+  var box = el('subjlist');
+  box.innerHTML = '';
+  for (var i=0;i<DATA.subjects.length;i++){
+    var sb = DATA.subjects[i];
+    var ms = modelsFor(sb.id);
+    var total = 0;
+    for (var j=0;j<ms.length;j++) total += listFor(sb.id, ms[j]).length;
+    var b = document.createElement('button');
+    b.type='button'; b.className='subj';
+    b.innerHTML = sb.name + '<span class="cnt">' + toAr(total) + ' سؤال · ' + toAr(ms.length) + ' نماذج</span>';
+    (function(id){ b.onclick = function(){ renderModels(id); }; })(sb.id);
+    box.appendChild(b);
+  }
+  show('home');
+  window.scrollTo(0,0);
+}
+
+function renderModels(s){
+  el('ttl').innerHTML = subName(s);
+  el('meta').innerHTML = 'اختر النموذج';
+  var box = el('subjlist');
+  box.innerHTML = '';
+  var ms = modelsFor(s);
+  for (var i=0;i<ms.length;i++){
+    var m = ms[i];
+    var n = listFor(s,m).length;
+    var b = document.createElement('button');
+    b.type='button'; b.className='model';
+    b.innerHTML = 'نموذج ' + toAr(m) + '<span class="cnt">' + toAr(n) + ' سؤالًا</span>';
+    (function(sm,mm){ b.onclick = function(){ start(sm,mm); }; })(s,m);
+    box.appendChild(b);
+  }
+  var back = document.createElement('button');
+  back.type='button'; back.className='go alt';
+  back.innerHTML = 'رجوع للمواد';
+  back.onclick = function(){ renderHome(); };
+  box.appendChild(back);
+  show('home');
+  window.scrollTo(0,0);
+}
+
+function start(s,m){
+  st.s = s; st.m = m; st.list = listFor(s,m); st.i = 0; st.answered = false; st.score = 0; st.wrong = [];
+  renderQ();
+}
+
+function renderQ(){
+  var q = st.list[st.i];
+  st.answered = false;
+  el('ttl').innerHTML = subName(st.s) + ' - نموذج ' + toAr(st.m);
+  el('meta').innerHTML = 'سؤال ' + toAr(st.i+1) + ' من ' + toAr(st.list.length) + ' · الدرجة: ' + toAr(st.score) + ' من ' + toAr(st.i);
+  var pct = Math.round((st.i / st.list.length) * 100);
+  el('bar').style.width = pct + '%';
+  el('qtxt').innerHTML = q.t;
+  var box = el('opts');
+  box.innerHTML = '';
+  var letters = ['أ','ب','ج','د'];
+  for (var i=0;i<q.o.length;i++){
+    var b = document.createElement('button');
+    b.type='button'; b.className='opt';
+    b.innerHTML = '<span class="k">' + letters[i] + '</span> ' + q.o[i];
+    (function(idx,btn){ btn.onclick = function(){ pick(idx,btn); }; })(i,b);
+    box.appendChild(b);
+  }
+  el('fb').className = 'fb hide';
+  el('nextbtn').className = 'go hide';
+  el('nextbtn').innerHTML = (st.i === st.list.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  el('qsrc').innerHTML = 'المصدر: النموذج الاسترشادي رقم ' + toAr(st.m) + ' - صفحة ' + toAr(q.p) + ' - سؤال ' + toAr(q.n);
+  show('quiz');
+  window.scrollTo(0,0);
+}
+
+function pick(idx, btn){
+  if (st.answered) return;
+  st.answered = true;
+  var q = st.list[st.i];
+  var kids = el('opts').getElementsByTagName('button');
+  for (var i=0;i<kids.length;i++){ kids[i].disabled = true; }
+  var ok = (idx === q.a);
+  if (ok){ btn.className = 'opt right'; st.score++; }
+  else {
+    btn.className = 'opt wrong';
+    kids[q.a].className = 'opt reveal';
+    st.wrong.push({ q:q, picked:idx });
+  }
+  var fb = el('fb');
+  if (ok){
+    fb.className = 'fb ok';
+    fb.innerHTML = 'إجابة صحيحة ✓';
+  } else {
+    fb.className = 'fb no';
+    fb.innerHTML = 'إجابة غير صحيحة ✗ الصحيحة هي: ' + q.o[q.a];
+  }
+  el('meta').innerHTML = 'سؤال ' + toAr(st.i+1) + ' من ' + toAr(st.list.length) + ' · الدرجة: ' + toAr(st.score) + ' من ' + toAr(st.i+1);
+  el('nextbtn').className = 'go';
+}
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحانات استرشادية ٢٠٢١ - الصف الثالث الإعدادي - الترم الأول</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#eef2f8;color:#17202c;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px 40px}
+.top{background:#1f3d7a;color:#fff;border-radius:0 0 16px 16px;padding:14px 14px 12px;margin:0 -12px 12px;position:-webkit-sticky;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.top h1{font-size:17px;margin:0 0 2px;font-weight:700}
+.top .sub{font-size:13px;opacity:.85;margin:0}
+.meta{font-size:13px;opacity:.9;margin-top:6px}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:5px;margin-top:8px;overflow:hidden}
+.bar > span{display:block;height:8px;width:0;background:#ffd24a;border-radius:5px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.card h2{font-size:19px;margin:0 0 10px}
+.hint{font-size:14px;color:#5b6b80;margin:0 0 12px}
+button{font-family:inherit}
+.subj{display:block;width:100%;text-align:right;font-size:19px;font-weight:600;color:#17202c;background:#f7f9fd;border:2px solid #d6deea;border-radius:12px;padding:14px;margin:0 0 10px;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:rgba(31,61,122,.15)}
+.subj .cnt{display:block;font-size:14px;font-weight:400;color:#5b6b80;margin-top:2px}
+.subj:active{background:#eaf0fb}
+.model{display:inline-block;width:100%;text-align:center;font-size:19px;font-weight:700;color:#fff;background:#2f6fd0;border:0;border-radius:12px;padding:14px;margin:0 0 10px;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.15)}
+.model .cnt{display:block;font-size:13px;font-weight:400;opacity:.9}
+.model:active{background:#255ab0}
+.qtxt{font-size:20px;font-weight:600;line-height:1.8;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:right;font-size:19px;line-height:1.6;color:#17202c;background:#fbfcfe;border:2px solid #d6deea;border-radius:12px;padding:13px 14px;margin:0 0 10px;min-height:54px;cursor:pointer;-webkit-tap-highlight-color:rgba(31,61,122,.12)}
+.opt .k{display:inline-block;min-width:26px;font-weight:700;color:#2f6fd0}
+.opt:active{background:#eef3fb}
+.opt.right{background:#e7f8ee;border-color:#2e9e5b}
+.opt.right .k{color:#227a45}
+.opt.wrong{background:#fdecec;border-color:#d64545}
+.opt.wrong .k{color:#b03131}
+.opt.reveal{background:#e7f8ee;border-color:#2e9e5b}
+.opt:disabled{cursor:default;opacity:1}
+.fb{font-size:17px;font-weight:600;border-radius:10px;padding:10px 12px;margin:4px 0 12px}
+.fb.ok{background:#e7f8ee;color:#1d6b3d}
+.fb.no{background:#fdecec;color:#9c2b2b}
+.go{display:block;width:100%;font-size:19px;font-weight:700;color:#fff;background:#1f3d7a;border:0;border-radius:12px;padding:15px;min-height:56px;cursor:pointer}
+.go:active{background:#16305f}
+.go.alt{background:#5b6b80}
+.go.alt:active{background:#45536a}
+.src{font-size:13px;color:#7b8a9e;margin:10px 0 0}
+.score{font-size:46px;font-weight:800;color:#1f3d7a;text-align:center;margin:6px 0 0;line-height:1.2}
+.score small{display:block;font-size:15px;font-weight:600;color:#5b6b80;margin-top:4px}
+.msg{text-align:center;font-size:18px;font-weight:600;margin:10px 0 4px}
+.rev{border-top:1px dashed #d6deea;margin-top:12px;padding-top:10px}
+.rev h3{font-size:16px;margin:0 0 8px;color:#9c2b2b}
+.rev .it{font-size:16px;margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid #eef2f8}
+.rev .it b{color:#1d6b3d}
+.note{font-size:13.5px;color:#5b6b80;line-height:1.7}
+.foot{text-align:center;font-size:13px;color:#7b8a9e;margin-top:18px}
+.warn{background:#fff7e6;border:2px solid #f0b429}
+.warn h2{color:#8a5b00}
+.hide{display:none}
+@media (max-width:420px){
+ .qtxt{font-size:18.5px}
+ .opt{font-size:18px}
+ .subj,.model,.go{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <h1 id="ttl">امتحانات استرشادية - الصف الثالث الإعدادي</h1>
+  <p class="sub">نماذج فبراير ٢٠٢١ · الفصل الدراسي الأول · وزارة التربية والتعليم</p>
+  <div class="meta" id="meta"></div>
+  <div class="bar" id="barwrap"><span id="bar"></span></div>
+</div>
+
+<div id="home">
+  <div class="card warn">
+    <h2>تنبيه مهم</h2>
+    <p class="note">الأسئلة في هذه الصفحة من النماذج الاسترشادية الرسمية اللي نزّلتها الوزارة على موقعها في <b>فبراير ٢٠٢١</b>، يعني <b>منهج قديم</b> ومش منهج ٢٠٢٦/٢٠٢٧.</p>
+    <p class="note">نماذج العام الدراسي ٢٠٢٦/٢٠٢٧ (المنهج الجديد) بقت في الصفحة الأساسية: <a href="../" style="color:#1f3d7a">النماذج الاسترشادية ٢٠٢٦/٢٠٢٧</a></p>
+  </div>
+  <div class="card">
+    <h2>اختر المادة</h2>
+    <p class="hint">الأسئلة منقولة كما وردت في النماذج الاسترشادية الرسمية (٣ نماذج).</p>
+    <div id="subjlist"></div>
+  </div>
+  <div class="card">
+    <p class="note">التصحيح فوري: تختار الإجابة فتظهر لك الصحيحة مباشرة مع درجتك أولًا بأول. أسئلة النماذج كلها اختيار من متعدد.</p>
+  </div>
+</div>
+
+<div id="quiz" class="hide">
+  <div class="card">
+    <div class="qtxt" id="qtxt"></div>
+    <div id="opts"></div>
+    <div id="fb" class="fb hide"></div>
+    <button type="button" class="go hide" id="nextbtn">السؤال التالي</button>
+    <p class="src" id="qsrc"></p>
+  </div>
+</div>
+
+<div id="result" class="hide">
+  <div class="card">
+    <h2 id="rtitle" style="text-align:center"></h2>
+    <div class="score" id="rscore"></div>
+    <div class="msg" id="rmsg"></div>
+    <div id="rrev"></div>
+    <div style="margin-top:14px">
+      <button type="button" class="go" id="againbtn">إعادة الامتحان</button>
+    </div>
+    <div style="margin-top:10px">
+      <button type="button" class="go alt" id="homebtn">اختر امتحانًا آخر</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">المصدر: moe.gov.eg - النماذج الاسترشادية المنشورة في فبراير ٢٠٢١ (منهج قديم)</div>
+</div>
+
+<script>
+var DATA = {"subjects":[{"id":"ar","name":"اللغة العربية","hint":"نصوص وقواعد"},{"id":"en","name":"اللغة الإنجليزية","hint":"English"},{"id":"so","name":"الدراسات الاجتماعية","hint":"تاريخ وجغرافيا"},{"id":"ma","name":"الرياضيات","hint":"جبر وهندسة"},{"id":"sc","name":"العلوم","hint":"فيزياء وأحياء وفلك"}],"questions":[{"s":"ar","m":1,"p":1,"n":1,"t":"معنى (نبوغها) .........","o":["تفوقها","طموحها","إصرارها","ضعفها"],"a":0},{"s":"ar","m":1,"p":1,"n":2,"t":"جمع (العلم) .........","o":["العلماء","المعالم","العلوم","الأعلام"],"a":2},{"s":"ar","m":1,"p":1,"n":3,"t":"إعراب (نبوغ) .........","o":["فاعل","مبتدأ","مفعول به","مضاف إليه"],"a":0},{"s":"ar","m":1,"p":1,"n":4,"t":"إعراب (الشديد) .........","o":["بدل","نعت","اسم معطوف","فاعل"],"a":1},{"s":"ar","m":1,"p":1,"n":5,"t":"وقفت شجرة الدر العلاقة بين زوجها وبين .........","o":["أصحابها","قومها","جيرانها","خلفائها"],"a":1},{"s":"ar","m":1,"p":1,"n":6,"t":"معنى (هونا) .........","o":["سكينة ووقار","ضعف وانكسار","خوف وذل"],"a":0},{"s":"ar","m":1,"p":1,"n":7,"t":"مضاد (الجاهلون) .........","o":["المتعلمون","الحكماء","الأقوياء","الباحثون"],"a":1},{"s":"ar","m":1,"p":1,"n":8,"t":"إعراب (يمشون) فعل مضارع مرفوع بـ .........","o":["الواو","الضمة","ثبوت النون","ليس مما سبق"],"a":2},{"s":"ar","m":1,"p":1,"n":9,"t":"توضح الآيات السابقة .........","o":["الإسراع في التوبة","الإخلاص في العبادة","الحفاظ على الحقوق","الاعتدال في الإنفاق"],"a":1},{"s":"ar","m":1,"p":1,"n":10,"t":"بين (سجدا وقياما) .........","o":["ترادف","تماثل","تضاد","ليس مما سبق"],"a":2},{"s":"en","m":1,"p":1,"n":1,"t":"What are the special foods ......... at the festival?","o":["eating","ate","eat","eaten"],"a":3},{"s":"en","m":1,"p":1,"n":2,"t":"This ......... Hassan's car. He doesn't have one.","o":["must be","can't be","might be","won't be"],"a":1},{"s":"en","m":1,"p":1,"n":3,"t":"The photo shows Alexandria in 1990, ......... my parents lived there.","o":["when","where","who","which"],"a":1},{"s":"en","m":1,"p":1,"n":4,"t":"Salt is often used to ......... fish.","o":["pack","preserve","decorate","celebrate"],"a":1},{"s":"en","m":1,"p":1,"n":5,"t":"There are many ......... that go around the sun.","o":["stars","vehicles","plants","planets"],"a":3},{"s":"en","m":1,"p":1,"n":6,"t":"I could hear him because he has a very loud ......... .","o":["voice","sound","graph","ability"],"a":0},{"s":"so","m":1,"p":2,"n":1,"t":"يتشابه مناخ الإقليم الاستوائي مع مناخ إقليم غرب أوروبا في .........","o":["مطر طوال العام","ارتفاع درجة الحرارة صيفا","انخفاض درجة الحرارة شتاء","سقوط الثلوج"],"a":0},{"s":"so","m":1,"p":2,"n":2,"t":"من الدول ذات الرعاية الطبية الفائقة دولة .........","o":["روسيا","نيبال","الإمارات","مصر"],"a":2},{"s":"so","m":1,"p":2,"n":3,"t":"في ظل الحكم العثماني تضمنت الطبقة الوسطى في مصر .........","o":["الأتراك","المماليك","المشايخ والعلماء","الحرفيين"],"a":2},{"s":"so","m":1,"p":2,"n":4,"t":"أقر دستور ١٩٢٣م مبادئ حقوق الإنسان في .........","o":["المساواة","الاستقلال","إنهاء الاحتلال البريطاني لمصر","إنهاء الأحكام العرفية"],"a":0},{"s":"so","m":1,"p":2,"n":5,"t":"أنشأ محمد علي أول ترسانة للأسطول البحري في .........","o":["بولاق","الإسكندرية","دمياط","أسوان"],"a":0},{"s":"ma","m":1,"p":2,"n":1,"t":"إذا كان: (٤، أ) ∈ د حيث د(س) = س + ١، فإن: أ = .........","o":["٣","٤","٥","٦"],"a":2},{"s":"ma","m":1,"p":2,"n":2,"t":"إذا كانت (س + ٣، ٦) تقع على محور الصادات، فإن: س = .........","o":["صفر","-٣","٣","٦"],"a":1},{"s":"ma","m":1,"p":2,"n":3,"t":"إذا كانت ص تتناسب طرديا مع س وكانت ص = ٦ عندما س = ٣، فإن قيمة ص عندما س = ٥ هو .........","o":["٥","٨","٩","١٠"],"a":3},{"s":"ma","m":1,"p":2,"n":5,"t":"الوسط الحسابي للقيم: ١، ٢، ٣، ٤، ٥ = .........","o":["٢","٣","٤","٥"],"a":1},{"s":"ma","m":1,"p":2,"n":7,"t":"إذا كان طا ٣س = √٣ حيث س زاوية حادة، فإن: ق(∠س) = .........","o":["١٠","١٥","٢٠","٣٠"],"a":2},{"s":"ma","m":1,"p":2,"n":8,"t":"إذا كانت: أ(٥، ٧)، ب(١، -١)، فإن: منتصف أب هي النقطة .........","o":["(٣، ٣)","(٣، ٢)","(٤، ٢)","(٦، ٦)"],"a":0},{"s":"sc","m":1,"p":3,"n":1,"t":"العاملان اللذان يمكن بهما وصف حركة جسم هما .........","o":["السرعة والزمن","المسافة والزمن","المساحة والزمن","الإزاحة والسرعة"],"a":1},{"s":"sc","m":1,"p":3,"n":2,"t":"من أمثلة الكميات الفيزيائية المتجهة .........","o":["الكتلة","الزمن","الطول","الإزاحة"],"a":3},{"s":"sc","m":1,"p":3,"n":3,"t":"من أمثلة الكائنات الحية التي تتكاثر بالتبرعم .........","o":["فطر عش الغراب","فطر الخميرة","نجم البحر","الأميبا"],"a":1},{"s":"sc","m":1,"p":3,"n":4,"t":"مرآة كروية نصف قطرها ٢٠ سم يكون بعدها البؤري .........","o":["٤٠ سم","٢٠ سم","١٠ سم","٥ سم"],"a":2},{"s":"sc","m":1,"p":3,"n":5,"t":"الشعاع الضوئي مارا بالمركز البصري للعدسة المحدبة فإنه ينفذ .........","o":["مارا بالبؤرة","موازيا للمحور الأصلي","دون أن يعاني انكسارا","منعكسًا على نفسه"],"a":2},{"s":"sc","m":1,"p":3,"n":6,"t":"تقع المجموعة الشمسية في .........","o":["منتصف المجرة","حافة المجرة الدائرية","السديم","أحد أذرع المجرة اللولبية"],"a":3},{"s":"ar","m":2,"p":1,"n":1,"t":"معنى (تتوقى) .........","o":["تخشى","تنظر","ترصد","ترجو"],"a":0},{"s":"ar","m":2,"p":1,"n":2,"t":"مضاد (الرحيل) .........","o":["السفر","الأمن","الاستقرار","الحياة"],"a":2},{"s":"ar","m":2,"p":1,"n":3,"t":"(تتوقى قبل الرحيل الرحيلا) تعبير يوحي بـ .........","o":["الخوف","الهدوء","الرجاء","الأمل"],"a":0},{"s":"ar","m":2,"p":1,"n":4,"t":"إعراب (الرحيلا) .........","o":["مبتدأ","فاعل","مضاف إليه","مفعول به"],"a":3},{"s":"ar","m":2,"p":1,"n":5,"t":"إعراب (تتوقى) فعل مضارع .........","o":["مرفوع","مجزوم","منصوب","مبني"],"a":0},{"s":"ar","m":2,"p":1,"n":6,"t":"مضاد (تعميم) .........","o":["ترتيب","تنظيم","تخصيص"],"a":2},{"s":"ar","m":2,"p":1,"n":7,"t":"معنى (ذاع) .........","o":["ارتبط","انطلق","انتشر","اكتشف"],"a":2},{"s":"ar","m":2,"p":1,"n":8,"t":"مفرد (معاهد) .........","o":["عهد","عهدة","معهد","موعد"],"a":2},{"s":"ar","m":2,"p":1,"n":9,"t":"إعراب (الأمر) .........","o":["مبتدأ","فاعل","مفعول به","صفة"],"a":1},{"s":"ar","m":2,"p":1,"n":10,"t":"إعراب (العلماء) .........","o":["مضاف إليه","حال","اسم مجرور","خبر"],"a":0},{"s":"en","m":2,"p":1,"n":1,"t":"In Australia, the start of spring ......... in September every year.","o":["is celebrating","is being celebrated","is celebrated","was celebrated"],"a":2},{"s":"en","m":2,"p":1,"n":2,"t":"It is dangerous to walk in that road because there is no ......... .","o":["traffic","ground","pavement","car"],"a":2},{"s":"en","m":2,"p":1,"n":3,"t":"You ......... swim too far from your boat when you go diving.","o":["shouldn't","should","haven't","aren't"],"a":0},{"s":"en","m":2,"p":1,"n":4,"t":"I would like to eat ......... eggs for breakfast.","o":["boil","boiling","boiled","boils"],"a":2},{"s":"en","m":2,"p":1,"n":5,"t":"Sara's family enjoyed their holiday in Alex and they want to ...... again.","o":["go back","go forward","go off","go in"],"a":0},{"s":"en","m":2,"p":1,"n":6,"t":"She got a ......... for winning the sports competition.","o":["present","model","medal","price"],"a":2},{"s":"so","m":2,"p":2,"n":1,"t":"يفصل قارة آسيا عن قارة أفريقيا مضيق .........","o":["جبل طارق","باب المندب","هرمز","صقلية"],"a":1},{"s":"so","m":2,"p":2,"n":2,"t":"يتركز سكان قارة أمريكا الجنوبية على السهول، مثل سهول .........","o":["المسيسيبي","نهري مري ودارلنج","نهر البانجستي","الأورينوكو"],"a":3},{"s":"so","m":2,"p":2,"n":3,"t":"تجلت الوحدة الوطنية بين جميع فئات الشعب المصري في أحداث .........","o":["الثورة العربية","ثورة القاهرة الأولى","ثورة القاهرة الثانية","ثورة ١٩١٩م"],"a":3},{"s":"so","m":2,"p":2,"n":4,"t":"من الشخصيات الوطنية التي أثرت في التعليم في عهد محمد علي .........","o":["رفاعة الطهطاوي","الشيخ السادات","محمد كريم","عمر مكرم"],"a":0},{"s":"so","m":2,"p":2,"n":5,"t":"أحد النتائج الاقتصادية للحملة الفرنسية على مصر .........","o":["إنشاء الديوان العام","اكتشاف حجر رشيد","تأليف كتاب وصف مصر","إنشاء مصانع للنسيج"],"a":3},{"s":"ma","m":2,"p":2,"n":1,"t":"الدالة د حيث د(س) = س⁴ - ٢س + ٧ كثيرة الحدود من الدرجة .........","o":["الأولى","الثانية","الثالثة","الرابعة"],"a":3},{"s":"ma","m":2,"p":2,"n":2,"t":"إذا كان: ص تتناسب طرديا مع س، وكانت س = ١ عندما ص = ٤ فإن ثابت التناسب = .........","o":["١","-١","٤","-٤"],"a":2},{"s":"ma","m":2,"p":2,"n":3,"t":"إذا كان: أ/ب = ٣/٤، فإن: ٤أ - ٣ب + ٥ = .........","o":["٤","٣","٥","٧"],"a":2},{"s":"ma","m":2,"p":2,"n":4,"t":"إذا كانت النقطة (٥، ٣ - ع) تقع على محور السينات، فإن ع = .........","o":["صفر","-٣","٥","٣"],"a":3},{"s":"ma","m":2,"p":2,"n":5,"t":"المدى لمجموعة القيم ٢٣، ٢٢، ١٥، ١٨، ١٧ = .........","o":["٨","١٨","١٩","٢٣"],"a":0},{"s":"ma","m":2,"p":2,"n":6,"t":"ميل المستقيم العمودي على المستقيم المار بالنقطتين: (-١، ٢)، (٥، ٠) = .........","o":["٣","-٣","٢/٣","-١/٣"],"a":0},{"s":"ma","m":2,"p":2,"n":7,"t":"المستقيم الذي معادلته ٢س + ٥ص - ١٠ = ٠ يقطع من محور السينات جزءًا طوله .... وحدة طول","o":["٢","٥/٢","٥","٢/٥"],"a":2},{"s":"ma","m":2,"p":2,"n":8,"t":"إذا كان حا س = ١/٢ حيث س زاوية حادة، فإن: ق(∠س) = .........","o":["٣٠","٤٥","٦٠","٩٠"],"a":0},{"s":"sc","m":2,"p":3,"n":2,"t":"إذا سقط شعاع ضوئي، بحيث يكون مارا ببؤرة المرآة المقعرة فإنه .........","o":["ينعكس موازيا للمحور الأصلي","ينعكس على نفسه","ينعكس مارا بمركز التكور","ينعكس مارا بقطب المرآة"],"a":0},{"s":"sc","m":2,"p":3,"n":3,"t":"من أمثلة الكميات الفيزيائية القياسية .........","o":["الكتلة","العجلة","القوة","الإزاحة"],"a":0},{"s":"sc","m":2,"p":3,"n":4,"t":"عدسة محدبة بعدها البؤري ٢٠ سم يكون نصف قطرها .........","o":["٤٠ سم","٢٠ سم","١٠ سم","٥ سم"],"a":0},{"s":"sc","m":2,"p":3,"n":5,"t":"من وحدات قياس السرعة .........","o":["م/ث","م/ث²","م","ث"],"a":0},{"s":"sc","m":2,"p":3,"n":6,"t":"تكون الكون من تلاحم جسيمات .........","o":["أكسجين ونيتروجين","هيدروجين وهيليوم","هيدروجين وأكسجين","نيتروجين وهيليوم"],"a":1},{"s":"sc","m":2,"p":3,"n":7,"t":"النسل الناتج من التكاثر اللاجنسي يكتسب صفاتا ......... عن الكائن الحي الأصلي.","o":["مختلفة","متطابقة","بها اختلافات كبيرة","بها اختلافات قليلة"],"a":1},{"s":"ar","m":3,"p":1,"n":1,"t":"معنى (أجل) .........","o":["أشهر","أبرز","أعظم","أشمل"],"a":2},{"s":"ar","m":3,"p":1,"n":2,"t":"مضاد (يخفض) .........","o":["يقبل","يرفع","يمنع","ينظم"],"a":1},{"s":"ar","m":3,"p":1,"n":3,"t":"(الجهل - العلم) بينهما .........","o":["ترادف","تضاد","تكامل","تجانس"],"a":1},{"s":"ar","m":3,"p":1,"n":4,"t":"إعراب \"أمة\" .........","o":["تمييز","حال","مفعول به","مفعول مطلق"],"a":2},{"s":"ar","m":3,"p":1,"n":5,"t":"إعراب (مقام) .........","o":["مبتدأ","مضاف إليه","مفعول به","خبر"],"a":1},{"s":"ar","m":3,"p":1,"n":6,"t":"مفرد (حكام) .........","o":["حاكم","حكيم","حكمة","محكوم"],"a":0},{"s":"ar","m":3,"p":1,"n":7,"t":"معنى (تعد) .........","o":["ترتقى","تشتمل","تعتبر","تكتمل"],"a":2},{"s":"ar","m":3,"p":1,"n":8,"t":"جددت الكنيسة المعلقة في عهد الخليفة العباسي .........","o":["الأمين","المأمون","المتوكل","هارون الرشيد"],"a":3},{"s":"ar","m":3,"p":1,"n":9,"t":"إعراب (سلاطين) .........","o":["مبتدأ","مضاف إليه","فاعل","خبر"],"a":1},{"s":"ar","m":3,"p":1,"n":10,"t":"إعراب (التاريخية) .........","o":["نعت","حال","خبر","تمييز"],"a":0},{"s":"en","m":3,"p":1,"n":1,"t":"When tourists want to know something about the country they are visiting, they go to the ......... .","o":["youth hostel","police station","tourist information centre","bazaar"],"a":2},{"s":"en","m":3,"p":1,"n":2,"t":"......... stories show us how to solve problems.","o":["Adventure","Historical","Travel","Detective"],"a":3},{"s":"en","m":3,"p":1,"n":3,"t":"My grandfather was very intelligent, and he got several ......... .","o":["sums","awards","brains","months"],"a":1},{"s":"en","m":3,"p":1,"n":4,"t":"This programme focuses ...... developing your ability to work in a team.","o":["on","with","from","of"],"a":0},{"s":"en","m":3,"p":1,"n":5,"t":"My sister is very polite. ......... , she is very active.","o":["Not more","one more","In addition to","Furthermore"],"a":3},{"s":"en","m":3,"p":1,"n":6,"t":"I ......... come to your office last week because I was ill.","o":["could","didn't have to","wasn't able to","weren't able to"],"a":2},{"s":"so","m":3,"p":2,"n":1,"t":"تتشابه تضاريس قارة استراليا مع تضاريس قارة .........","o":["أوروبا","أفريقيا","أمريكا الشمالية","أمريكا الجنوبية"],"a":1},{"s":"so","m":3,"p":2,"n":2,"t":"تُعد الأغلبية العظمى من سكان الوطن العربي من السلالة .........","o":["القوقازية","المغولية","الزنجية","النقية"],"a":0},{"s":"so","m":3,"p":2,"n":3,"t":"أدرك (محمد علي) أهمية نهر النيل للأمن القومي فقام بضم .........","o":["الشام","السودان","الجزيرة العربية","اليونان"],"a":1},{"s":"so","m":3,"p":2,"n":4,"t":"كافح (إسماعيل) قضية التمييز العنصري وتحقيق المساواة بين أبناء القارة الإفريقية فقام بتوسعاته في .........","o":["الأقاليم الاستوائية","ساحل البحر الأحمر","شمال أفريقيا","سواحل الشام"],"a":0},{"s":"so","m":3,"p":2,"n":5,"t":"حصل ديليسبس على امتياز حفر شركة قناة السويس في عهد الخديوي .........","o":["إسماعيل","سعيد","عباس","توفيق"],"a":1},{"s":"ma","m":3,"p":2,"n":1,"t":"إذا كانت س/ص = ع/ل = ٢/٣، فإن (س + ٢ع)/(ص + ٢ل) = .........","o":["٢/٣","٣/٢","١/٣","٤/٩"],"a":0},{"s":"ma","m":3,"p":2,"n":2,"t":"إذا كان: ن(س) = ٥، ن(ص × س) = ١٠، فإن: ن(ص) = .........","o":["١","٢","٣","٤"],"a":1},{"s":"ma","m":3,"p":2,"n":3,"t":"أبسط مقاييس التشتت هو .........","o":["الوسط الحسابي","الوسيط","المدى","المنوال"],"a":2},{"s":"ma","m":3,"p":2,"n":4,"t":"الرابع المتناسب للأعداد ٤، ١٢، ١٦ هو .........","o":["٢٤","٢٤±","٤٨","٤٨±"],"a":2},{"s":"ma","m":3,"p":2,"n":5,"t":"إذا كان: ق(∠أ) = ٧٥°، حا ب = حتا أ، حيث ب زاوية حادة، فإن: ق(∠ب) = .........°","o":["٤٥","٧٥","١٥","١٠٥"],"a":2},{"s":"ma","m":3,"p":2,"n":6,"t":"في المثلث أ ب ج القائم الزاوية في ج (أ ج = ٦ سم، ب ج = ٨ سم)، جتا أ × جتا ب = .........","o":["صفر","١","٦","٠,٤٨"],"a":3},{"s":"ma","m":3,"p":2,"n":7,"t":"حاصل ضرب ميلي المستقيمين المتعامدين = .........","o":["١","١±","-١","صفر"],"a":2},{"s":"ma","m":3,"p":2,"n":8,"t":"إذا كانت: أ(٥، ٧)، ب(١، -١)، فإن: منتصف أب هي النقطة .........","o":["(٣، ٤)","(٣، ٢)","(٣، ٣)","(٢، ٣)"],"a":2},{"s":"sc","m":3,"p":3,"n":1,"t":"قدرة بعض الكائنات على تعويض الأجزاء المفقودة منها تسمى .........","o":["التجدد","التبرعم","الانقسام ثنائي","التكاثر الخضري"],"a":0},{"s":"sc","m":3,"p":3,"n":2,"t":"قرص غازي مستدير كون كواكب المجموعة الشمسية هو .........","o":["المجرة","السديم","الانفجار العظيم","الكون"],"a":1},{"s":"sc","m":3,"p":3,"n":3,"t":"سقط شعاع ضوئي على مرآة مستوية بزاوية سقوط تساوى ٣٠° فإنه ينعكس بحيث تكون زاوية الانعكاس مساوية .........","o":["٣٠°","٦٠°","٩٠°","١٨٠°"],"a":0},{"s":"sc","m":3,"p":3,"n":4,"t":"عيب الإبصار الناشئ عن نقص قطر كرة العين يسمى .........","o":["قصر نظر","المياه بيضاء","المياه زرقاء","طول نظر"],"a":0},{"s":"sc","m":3,"p":3,"n":5,"t":"إذا تحرك جسم من السكون بانتظام حتى بلغت سرعته ١٠ م/ث بعد ثانيتين من بدء الحركة يكون التغير في سرعة الجسم خلال ثانيتين يساوي .... م/ث²","o":["صفر","٥","١٠","٢٠"],"a":1},{"s":"sc","m":3,"p":3,"n":6,"t":"ناتج قسمة المسافة الكلية التي يقطعها الجسم المتحرك على الزمن الكلى المستغرق لقطع هذه المسافة يساوى .........","o":["السرعة النهائية","الإزاحة","السرعة المتوسطة","السرعة النسبية"],"a":2}]};
+var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function toAr(n){ n = String(n); var out = ''; for (var i=0;i<n.length;i++){ var d = AR[parseInt(n.charAt(i),10)]; out += (d===undefined? n.charAt(i) : d); } return out; }
+function el(id){ return document.getElementById(id); }
+function subName(id){ for (var i=0;i<DATA.subjects.length;i++){ if (DATA.subjects[i].id===id) return DATA.subjects[i].name; } return id; }
+function listFor(s,m){ var out=[]; for (var i=0;i<DATA.questions.length;i++){ var q=DATA.questions[i]; if (q.s===s && q.m===m) out.push(q); } return out; }
+function modelsFor(s){ var seen={}, out=[]; for (var i=0;i<DATA.questions.length;i++){ var q=DATA.questions[i]; if (q.s===s && !seen[q.m]){ seen[q.m]=1; out.push(q.m); } } out.sort(); return out; }
+
+var st = { s:null, m:null, list:[], i:0, answered:false, score:0, wrong:[] };
+
+function show(which){
+  el('home').className = (which==='home') ? '' : 'hide';
+  el('quiz').className = (which==='quiz') ? '' : 'hide';
+  el('result').className = (which==='result') ? '' : 'hide';
+  el('barwrap').className = (which==='quiz') ? 'bar' : 'hide';
+}
+
+function renderHome(){
+  el('ttl').innerHTML = 'امتحانات استرشادية ٢٠٢١ - الصف الثالث الإعدادي';
+  el('meta').innerHTML = '';
+  var box = el('subjlist');
+  box.innerHTML = '';
+  for (var i=0;i<DATA.subjects.length;i++){
+    var sb = DATA.subjects[i];
+    var ms = modelsFor(sb.id);
+    var total = 0;
+    for (var j=0;j<ms.length;j++) total += listFor(sb.id, ms[j]).length;
+    var b = document.createElement('button');
+    b.type='button'; b.className='subj';
+    b.innerHTML = sb.name + '<span class="cnt">' + toAr(total) + ' سؤال · ' + toAr(ms.length) + ' نماذج</span>';
+    (function(id){ b.onclick = function(){ renderModels(id); }; })(sb.id);
+    box.appendChild(b);
+  }
+  show('home');
+  window.scrollTo(0,0);
+}
+
+function renderModels(s){
+  el('ttl').innerHTML = subName(s);
+  el('meta').innerHTML = 'اختر النموذج';
+  var box = el('subjlist');
+  box.innerHTML = '';
+  var ms = modelsFor(s);
+  for (var i=0;i<ms.length;i++){
+    var m = ms[i];
+    var n = listFor(s,m).length;
+    var b = document.createElement('button');
+    b.type='button'; b.className='model';
+    b.innerHTML = 'نموذج ' + toAr(m) + '<span class="cnt">' + toAr(n) + ' سؤالًا</span>';
+    (function(sm,mm){ b.onclick = function(){ start(sm,mm); }; })(s,m);
+    box.appendChild(b);
+  }
+  var back = document.createElement('button');
+  back.type='button'; back.className='go alt';
+  back.innerHTML = 'رجوع للمواد';
+  back.onclick = function(){ renderHome(); };
+  box.appendChild(back);
+  show('home');
+  window.scrollTo(0,0);
+}
+
+function start(s,m){
+  st.s = s; st.m = m; st.list = listFor(s,m); st.i = 0; st.answered = false; st.score = 0; st.wrong = [];
+  renderQ();
+}
+
+function renderQ(){
+  var q = st.list[st.i];
+  st.answered = false;
+  el('ttl').innerHTML = subName(st.s) + ' - نموذج ' + toAr(st.m);
+  el('meta').innerHTML = 'سؤال ' + toAr(st.i+1) + ' من ' + toAr(st.list.length) + ' · الدرجة: ' + toAr(st.score) + ' من ' + toAr(st.i);
+  var pct = Math.round((st.i / st.list.length) * 100);
+  el('bar').style.width = pct + '%';
+  el('qtxt').innerHTML = q.t;
+  var box = el('opts');
+  box.innerHTML = '';
+  var letters = ['أ','ب','ج','د'];
+  for (var i=0;i<q.o.length;i++){
+    var b = document.createElement('button');
+    b.type='button'; b.className='opt';
+    b.innerHTML = '<span class="k">' + letters[i] + '</span> ' + q.o[i];
+    (function(idx,btn){ btn.onclick = function(){ pick(idx,btn); }; })(i,b);
+    box.appendChild(b);
+  }
+  el('fb').className = 'fb hide';
+  el('nextbtn').className = 'go hide';
+  el('nextbtn').innerHTML = (st.i === st.list.length-1) ? 'عرض النتيجة' : 'السؤال التالي';
+  el('qsrc').innerHTML = 'المصدر: النموذج الاسترشادي رقم ' + toAr(st.m) + ' - صفحة ' + toAr(q.p) + ' - سؤال ' + toAr(q.n);
+  show('quiz');
+  window.scrollTo(0,0);
+}
+
+function pick(idx, btn){
+  if (st.answered) return;
+  st.answered = true;
+  var q = st.list[st.i];
+  var kids = el('opts').getElementsByTagName('button');
+  for (var i=0;i<kids.length;i++){ kids[i].disabled = true; }
+  var ok = (idx === q.a);
+  if (ok){ btn.className = 'opt right'; st.score++; }
+  else {
+    btn.className = 'opt wrong';
+    kids[q.a].className = 'opt reveal';
+    st.wrong.push({ q:q, picked:idx });
+  }
+  var fb = el('fb');
+  if (ok){
+    fb.className = 'fb ok';
+    fb.innerHTML = 'إجابة صحيحة ✓';
+  } else {
+    fb.className = 'fb no';
+    fb.innerHTML = 'إجابة غير صحيحة ✗ الصحيحة هي: ' + q.o[q.a];
+  }
+  el('meta').innerHTML = 'سؤال ' + toAr(st.i+1) + ' من ' + toAr(st.list.length) + ' · الدرجة: ' + toAr(st.score) + ' من ' + toAr(st.i+1);
+  el('nextbtn').className = 'go';
+}
+
+function next(){
+  if (!st.answered) return;
+  st.i++;
+  if (st.i >= st.list.length){ finish(); return; }
+  renderQ();
+}
+
+function finish(){
+  var total = st.list.length, score = st.score;
+  var pct = Math.round((score/total)*100);
+  el('bar').style.width = '100%';
+  el('ttl').innerHTML = subName(st.s) + ' - نموذج ' + toAr(st.m);
+  el('meta').innerHTML = 'انتهى الامتحان';
+  el('rtitle').innerHTML = subName(st.s) + ' - نموذج ' + toAr(st.m);
+  el('rscore').innerHTML = toAr(score) + ' / ' + toAr(total) + '<small>الدرجة النهائية · ' + toAr(pct) + '٪</small>';
+  var msg;
+  if (pct >= 90) msg = 'ممتاز! مستوى عالٍ جدًا.';
+  else if (pct >= 75) msg = 'جيد جدًا، قريب من الإتقان.';
+  else if (pct >= 60) msg = 'جيد، راجع الأسئلة التي أخطأت فيها.';
+  else if (pct >= 50) msg = 'مقبول، يحتاج مراجعة للدرس.';
+  else msg = 'تحتاج مراجعة، اقرأ الإجابات الصحيحة وحاول مرة أخرى.';
+  el('rmsg').innerHTML = msg;
+  var rev = el('rrev');
+  rev.innerHTML = '';
+  if (st.wrong.length){
+    var h = document.createElement('div');
+    h.className = 'rev';
+    var t = '<h3>أسئلة تحتاج مراجعة (' + toAr(st.wrong.length) + ')</h3>';
+    for (var i=0;i<st.wrong.length;i++){
+      var w = st.wrong[i];
+      t += '<div class="it">' + w.q.t + '<br><b>الصحيحة: ' + w.q.o[w.q.a] + '</b> · إجابتك: ' + w.q.o[w.picked] +
+           '<br><span style="font-size:13px;color:#7b8a9e">صفحة ' + toAr(w.q.p) + ' - سؤال ' + toAr(w.q.n) + '</span></div>';
+    }
+    h.innerHTML = t;
+    rev.appendChild(h);
+  }
+  show('result');
+  window.scrollTo(0,0);
+}
+
+el('nextbtn').onclick = next;
+el('againbtn').onclick = function(){ start(st.s, st.m); };
+el('homebtn').onclick = function(){ renderHome(); };
+renderHome();
+</script>
+</body>
+</html>
